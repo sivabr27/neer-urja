@@ -68,7 +68,7 @@ Opening `index.html` directly also works (everything is static). The data pipeli
 | `data/sample/pump_logs_sample.csv` | The ingest format for loggers / PM-KUSUM remote monitoring |
 | `results/` | Generated results, DBT sample file |
 | `audio/` | Hindi IVR clips (edge-tts demo voice; Bhashini in a pilot) |
-| `docs/` | Solution document, architecture, data provenance, assumptions, form answers, demo script |
+| `docs/` | Solution document (`SOLUTION.md`), architecture diagram, data provenance (`DATA.md`), assumptions (`ASSUMPTIONS.md`, `ASSUMPTIONS_R1.md`) |
 | `tests/` | `test_engine.cjs` (R1 guarantees) and `test_r2.cjs` (R2 checks) |
 
 ## Safety and limits
