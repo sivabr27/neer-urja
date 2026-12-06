@@ -72,7 +72,7 @@ pre.code { background: #0f2a36; color: #d4e6ee; padding: 12px 14px; border-radiu
 .phone .scr { background: #fff; border-radius: 24px; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; }
 .phone .bar { background: #0f2a36; color: #fff; padding: 10px 14px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; }
 .phone .bar small { font-weight: 400; color: #9fc3d1; }
-.phone .body { padding: 12px 14px; font-size: 13.5px; flex: 1; overflow: auto; max-height: 620px; }
+.phone .body { padding: 12px 14px; font-size: 13.5px; flex: 1; overflow: auto; max-height: 820px; }
 .phone.feature .scr { background: #c9d6b8; } .phone.feature .bar { background: #33402a; }
 .lcd { background: #b7c6a2; border-radius: 10px; padding: 12px; font: 14px/1.45 var(--font); color: #1d2616; min-height: 150px; border: 2px solid #8fa078; }
 .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }

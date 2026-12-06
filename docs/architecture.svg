@@ -19,7 +19,7 @@
   <g>
     <rect x="30" y="114" width="200" height="86" class="box real"/><text x="44" y="138" class="t">CGWB block account</text><text x="44" y="158" class="s">recharge, extraction, stage</text><text x="44" y="176" class="s">(GWRA, public, yearly)</text>
     <rect x="245" y="114" width="200" height="86" class="box real"/><text x="259" y="138" class="t">Weather</text><text x="259" y="158" class="s">NASA POWER / IMD, WINDS</text><text x="259" y="176" class="s">→ FAO-56 crop water need</text>
-    <rect x="460" y="114" width="200" height="86" class="box real"/><text x="474" y="138" class="t">Pump logger + GSM starter</text><text x="474" y="158" class="s">kWh, run time (₹6,000/pump)</text><text x="474" y="176" class="s">or PM-KUSUM RMS feed</text>
+    <rect x="460" y="114" width="200" height="86" class="box real"/><text x="474" y="138" class="t">Pump logger + starter</text><text x="474" y="158" class="s">GSM: kWh, run time (₹6,000/pump)</text><text x="474" y="176" class="s">or PM-KUSUM RMS feed</text>
     <rect x="675" y="114" width="200" height="86" class="box real"/><text x="689" y="138" class="t">DISCOM feeder data</text><text x="689" y="158" class="s">feeder/DT meters (RDSS),</text><text x="689" y="176" class="s">block schedule, SCADA switch</text>
     <rect x="890" y="114" width="200" height="86" class="box real"/><text x="904" y="138" class="t">Farmer registry</text><text x="904" y="158" class="s">AgriStack ID, crop sown,</text><text x="904" y="176" class="s">Aadhaar-seeded bank (DBT)</text>
     <rect x="1105" y="114" width="265" height="86" class="box real"/><text x="1119" y="138" class="t">Field records (Jal Sathi)</text><text x="1119" y="158" class="s">consent (DPDP), flow test → m³/kWh,</text><text x="1119" y="176" class="s">irrigation method, storage</text>
@@ -41,14 +41,12 @@
     <text x="54" y="506" class="s">Safety: deterministic planner, no AI issues pump commands; pump starter keeps local control and falls back to the published blocks if the cloud is down</text>
   </g>
   <!-- arrows data -> core -->
-  <path d="M130 200 L160 280" stroke="#0e7490" stroke-width="2" fill="none" marker-end="url(#aw)"/>
-  <path d="M345 200 L200 280" stroke="#0e7490" stroke-width="2" fill="none" marker-end="url(#aw)"/>
-  <path d="M345 200 L900 280" stroke="#0e7490" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#aw)"/>
-  <path d="M560 200 L950 280" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ad)"/>
-  <path d="M775 200 L700 280" stroke="#c2410c" stroke-width="2" fill="none" marker-end="url(#ae)"/>
-  <path d="M775 200 L440 280" stroke="#c2410c" stroke-width="2" fill="none" marker-end="url(#ae)"/>
-  <path d="M990 200 L1230 280" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ad)"/>
-  <path d="M1237 200 L1000 280" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ad)"/>
+  <path d="M130 202 L130 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
+  <path d="M345 202 L345 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
+  <path d="M560 202 L560 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
+  <path d="M775 202 L775 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
+  <path d="M990 202 L990 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
+  <path d="M1237 202 L1237 233" stroke="#15803d" stroke-width="2.5" marker-end="url(#am)"/>
   <!-- core internal -->
   <path d="M290 340 L310 340" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ad)"/>
   <path d="M560 340 L580 340" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ad)"/>
@@ -63,18 +61,19 @@
     <rect x="690" y="582" width="310" height="110" class="box ch"/><text x="704" y="606" class="t">Farmer (feature phone)</text><text x="704" y="627" class="s">7 pm voice call in Hindi / Dhundhari</text><text x="704" y="644" class="s">(Bhashini TTS): press 1 / 2 / 9;</text><text x="704" y="661" class="s">weekly SMS receipt; can always override</text>
     <rect x="1020" y="582" width="350" height="110" class="box ch"/><text x="1034" y="606" class="t">State water programme + verifier</text><text x="1034" y="627" class="s">village water ledger, M&amp;V report,</text><text x="1034" y="644" class="s">gaming flags, control-feeder results,</text><text x="1034" y="661" class="s">signs off the DBT file</text>
   </g>
-  <path d="M700 400 L185 582" stroke="#c2410c" stroke-width="2" fill="none" marker-end="url(#ae)"/>
-  <path d="M440 400 L845 582" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ad)"/>
-  <path d="M515 582 L1000 400" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ad)"/>
-  <path d="M1240 400 L1195 582" stroke="#15803d" stroke-width="2" fill="none" marker-end="url(#am)"/>
+  <path d="M185 538 L185 579" stroke="#475569" stroke-width="2.5" marker-end="url(#ad)"/>
+  <path d="M515 538 L515 579" stroke="#475569" stroke-width="2.5" marker-end="url(#ad)"/>
+  <path d="M845 538 L845 579" stroke="#475569" stroke-width="2.5" marker-end="url(#ad)"/>
+  <path d="M1195 538 L1195 579" stroke="#475569" stroke-width="2.5" marker-end="url(#ad)"/>
 
   <!-- Layer 4: money -->
   <text x="30" y="728" class="h">4 · WHO PAYS (two separate payers, outcome-based)</text>
   <rect x="30" y="738" width="420" height="120" class="box pay"/><text x="44" y="763" class="t">DISCOM pays per verified kWh moved</text><text x="44" y="784" class="s">from avoided supply cost + avoided RERC DF/DSM</text><text x="44" y="801" class="s">penalty (₹0.20 cr per MW shortfall from FY28);</text><text x="44" y="818" class="s">never worse off than daytime blocks alone</text>
-  <rect x="490" y="738" width="420" height="120" class="box pay"/><text x="504" y="763" class="t">State pays per verified m³ saved</text><text x="504" y="784" class="s">₹3.6–5.5 per m³ kept; ≤ ₹12,000 per member a year</text><text x="504" y="801" class="s">(the MMKMUY farm-power grant ceiling); Atal Bhujal /</text><text x="504" y="818" class="s">groundwater programme budget</text>
-  <rect x="950" y="738" width="420" height="120" class="box pay" style="fill:#e7f5ec;stroke:#15803d"/><text x="964" y="763" class="t">Farmer receives DBT to bank</text><text x="964" y="784" class="s">weekly advance + season true-up; override weeks</text><text x="964" y="801" class="s">forfeit only the water payment; supply never cut;</text><text x="964" y="818" class="s">Neer-Urja earns a per-pump service fee</text>
-  <path d="M450 798 L950 798" stroke="#15803d" stroke-width="2.5" fill="none" marker-end="url(#am)"/>
-  <path d="M910 812 L950 812" stroke="#15803d" stroke-width="2.5" fill="none" marker-end="url(#am)"/>
-  <path d="M1240 692 L1160 738" stroke="#15803d" stroke-width="2" fill="none" marker-end="url(#am)"/>
+  <rect x="950" y="738" width="420" height="120" class="box pay"/><text x="964" y="763" class="t">State pays per verified m³ saved</text><text x="964" y="784" class="s">₹3.6–5.5 per m³ kept; ≤ ₹12,000 per member a year</text><text x="964" y="801" class="s">(the MMKMUY farm-power grant ceiling); Atal Bhujal /</text><text x="964" y="818" class="s">groundwater programme budget</text>
+  <rect x="490" y="738" width="420" height="120" class="box pay" style="fill:#e7f5ec;stroke:#15803d"/><text x="504" y="763" class="t">Farmer receives DBT to bank</text><text x="504" y="784" class="s">weekly advance + season true-up; override weeks</text><text x="504" y="801" class="s">forfeit only the water payment; supply never cut;</text><text x="504" y="818" class="s">Neer-Urja earns a per-pump service fee</text>
+  <path d="M452 798 L487 798" stroke="#15803d" stroke-width="3" marker-end="url(#am)"/>
+  <path d="M948 798 L913 798" stroke="#15803d" stroke-width="3" marker-end="url(#am)"/>
+  <text x="470" y="788" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">₹/kWh</text>
+  <text x="930" y="788" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">₹/m³</text>
   <text x="30" y="884" class="s">Energy flow: spare midday solar on the 11 kV farm feeder → member pumps → tank / pond → field at dawn. Water flow: aquifer → pump (metered as kWh × pump factor) → field. Money flow: DISCOM + state → settlement → farmer.</text>
 </svg>
