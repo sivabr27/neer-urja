@@ -7,6 +7,8 @@ Prototype stage: working software · Live demo: https://sivabr27.github.io/neer-
 
 How to read this document: every number carries its origin. **[Real]** = published data. **[Derived]** = computed from published data with a standard method. **[Assumption]** = our stated estimate, stress-tested. **[Simulated]** = output of the prototype on synthetic farms built around the real data. Section 15 lists the sources.
 
+**Where to find what.** How it runs on the ground: 3.6. Why it has not been done before and the problems we expect: 8.1–8.2. Who benefits: 13.1. Costs: 10. Objections and answers: 12.
+
 ---
 
 ## 1. Summary in one page
@@ -130,6 +132,34 @@ Slopes are pooled towards the village average (shrinkage) so that 16 weeks of da
 
 - *Windfall.* On the control feeder, where nobody changes anything, the lowest users "volunteer". A village-average baseline would pay them for nothing; each pump's own metered baseline does not.
 - *Baseline inflation.* A farmer pumps extra in the shadow season to raise their baseline. Each pump's water use per mm of crop need per hectare, adjusted for irrigation method, is compared with the village median; above 1.2× it is flagged and its baseline capped at 1.1×.
+
+### 3.6 How it runs in real life: one pilot feeder, step by step
+
+The prototype is the real "brain" of the system. In the field, the simulated farms, meter readings and phone calls are replaced by real ones. The planner, measurement, payment rules and API stay the same.
+
+| When | What happens | Who | System used |
+|---|---|---|---|
+| **Set-up (months 0–2)** | DISCOM shares the feeder's daytime block plan and feeder meter data; state confirms the block's CGWB account; software computes each village's allowance | DISCOM, state groundwater department, Neer-Urja operator | API, CGWB data |
+| | Gram sabha meeting: the village decides to join and sees its water budget | Village, Jal Sathi | Printed village ledger |
+| | Jal Sathi enrols each member: consent, AgriStack ID, Aadhaar-seeded bank account; fits a GSM logger on the pump starter; runs a 10-minute flow test | Jal Sathi | Jal Sathi app (offline) |
+| **Trial season (one rabi, nobody paid)** | Loggers send each pump's daily units and run time; the software learns each pump's normal use against that week's weather; accuracy is checked against the go/no-go rules | Operator, independent verifier | `/api/meter-readings`, M&V engine |
+| **Every evening (paid season)** | ~6 pm: the planner combines tomorrow's supply blocks, the weather forecast and each village's remaining allowance into tomorrow's hours for each member. 7 pm: an IVR provider calls each member in Hindi; the keypress (1 / 2 / 9) is saved | Software, telecom IVR provider | Planner, IVR (Bhashini voice) |
+| **Next day** | The farmer switches the pump on in the given hours (by hand or with the starter's timer). Supply to everyone stays on the DISCOM's blocks; nothing is ever switched off remotely. If the grid needs relief, the DISCOM sends a request and gets an offer with reasons for any refusal | Farmer, DISCOM control room | DISCOM console / API |
+| **Every week** | Logger data is compared with the pump's weather-adjusted baseline; 80% of the estimated saving is paid as an advance by DBT; the farmer gets an SMS and voice receipt; key 9 or the Jal Sathi handles complaints | Software, state treasury, Jal Sathi | Settlement engine, PFMS/DBT, SMS |
+| **Season end** | Control-feeder correction, true-up to the lower confidence bound, verifier signs the DBT file; DISCOM pays for verified kWh | Verifier, state, DISCOM | M&V report, DBT file |
+| **Every year** | Allowance tightens on the glide path (140% → 100% over five years); CGWB's next assessment and village piezometers show whether water levels respond | State, CGWB, village | Allowance module |
+
+**A day for Ramesh, a member farmer in Bhojpura (January).** At 7 pm his keypad phone rings: "Tomorrow keep the pump off 7 to 10, run it 12 to 3 and fill the pond. 600 m³ of your share is left this week." He presses 1. Next day he runs the pump at noon on spare solar power, fills his farm pond and irrigates from the pond at dawn. On Sunday an SMS says he used 13 units against a usual 26 for that weather, saved about 90 m³, and ₹144 has gone to his bank account. If his labourer can only come in the morning, he presses 2: power still comes, he just doesn't get that week's water payment.
+
+**What changes from the demo to a real deployment**
+
+| In the demo | In real life |
+|---|---|
+| Simulated daily meter readings | GSM pump loggers (₹6,000 each) or the PM-KUSUM remote-monitoring feed where it already exists, sent to `/api/meter-readings` |
+| Phone mock-up in the browser | A telecom IVR/SMS provider (outbound calls, keypress capture) with a Bhashini or recorded local voice |
+| DBT file downloaded from the browser | Uploaded to the state's PFMS for direct bank transfer after the verifier signs it |
+| Runs in a browser | Runs on a server in India (state data centre or MeghRaj-empanelled cloud) operated by the Neer-Urja team; the DISCOM and the state get log-ins to their dashboards |
+| One synthetic feeder | Real feeders chosen with the DISCOM, each matched to a control feeder |
 
 ---
 
@@ -320,6 +350,38 @@ Where no design passes, the binding rule is the state budget per member: too few
 | Village politics, elite capture | Gram sabha decides to join; drinking water first; village budget visible to all |
 | Existing schemes | Builds on PM-KUSUM (feeder solarisation, remote monitoring), Atal Bhujal (water budgets), Khet Talai (farm ponds), AgriStack, DBT |
 
+### 8.1 Why has this not been done before?
+
+The idea of paying farmers to pump less is not new. What is new is that, for the first time, all the pieces needed to run it at scale exist together.
+
+| What was missing | What changed |
+|---|---|
+| **No way to measure each pump.** Most farm connections were unmetered or flat-rate; nobody knew how much any one pump drew. | Cheap GSM loggers and smart starters; feeder and transformer metering under RDSS (launched 2021); PM-KUSUM pumps come with remote monitoring. |
+| **No lever.** Farm power came at night on a rotation, so there was no schedule to shape. | Daytime solar feeders (PM-KUSUM component C, launched 2019; Rajasthan's 2027 daytime-supply target) make *when* farmers pump a choice. |
+| **No buyer for flexibility.** DISCOMs had no obligation to use demand flexibility. | RERC DF/DSM Regulations 2026: targets from FY27 and a ₹0.20 crore/MW penalty from FY28. |
+| **Split ownership.** Water sits with the groundwater and agriculture departments, power with the DISCOM. Neither could pay for the other's benefit. | Neer-Urja's two-payer design: each pays only for its own verified outcome. |
+| **No way to pay or talk to farmers at scale.** | DBT/PFMS (PM-KISAN since 2019), AgriStack farmer IDs (rolling out from 2024), Bhashini Indian-language voice (since 2022). |
+| **Pilots failed on measurement, not on the idea.** Gujarat's pay-to-save pilot (2016) paid low users a windfall because the baseline was a village average; Punjab's PBPK (2018) saved 6–25% but stayed small. | Per-pump, weather-adjusted baselines with a control feeder and gaming tests, which this prototype demonstrates. |
+| **Politics.** Caps on water or power for farmers are hard to impose. | Voluntary, village-level, paid, and supply is never cut. |
+
+### 8.2 Problems we expect in implementation, and how we handle them
+
+| Likely problem | Why it happens | How Neer-Urja handles it |
+|---|---|---|
+| DISCOM slow to share data | Data is sensitive; no internal owner | Start with feeder meter data and the block schedule only; data-sharing MoU under the DF/DSM programme; the DISCOM keeps control and pays only for verified kWh |
+| Logger tampering or bypass (direct hooking) | Incentive to show low use | Tamper switch on the starter; members' logger total reconciled every week with the feeder and transformer meters; unexplained gaps put the village's payment on hold |
+| Weak mobile signal | Fields are far from towers | Loggers store and forward; weeks with missing data are unpaid, not penalised; Jal Sathi app works offline |
+| Farmers cannot always follow the hours | Labour, canal turns, crop emergencies | Override is always allowed and costs only that week's water payment; results hold at 80% compliance |
+| Payments fail or arrive late | Bank seeding errors, PFMS delays | Weekly advances; Jal Sathi fixes seeding at enrolment; complaints by pressing 9; payment status in the receipt |
+| Neighbours pump the water members save | Groundwater is shared | The allowance is set for the whole village, including non-members; a village joins only if enough of its pumps are members; village piezometers track the water level |
+| Large farmers capture the allowance | Unequal land and power | Allowance per hectare by crop; drinking water first; the village ledger is read out at the gram sabha |
+| Baseline gaming in the trial season | Farmers learn that a higher baseline pays more | Payment formula frozen before the trial season; peer screen flags and caps inflated baselines; audits of flagged pumps |
+| No legal power to cap groundwater | Under Indian law, groundwater rights go with land ownership (Indian Easements Act, 1882) | Neer-Urja is a voluntary paid contract, not a regulation |
+| Jal Sathis drop out | Low pay, travel | ₹7,000 a month; recruited from local self-help groups, close to home; one per ~100 pumps; trained backups on each feeder |
+| State budget stops | Political cycles | Multi-year outcome contract; a DISCOM-only Plan B still passes on the illustrative feeder |
+| Crop loss fears | Farmers fear the schedule will hurt yields | Service floor in the planner; summer and heat scenarios trigger the crop-shift track instead of a cap |
+| Disputes over measurement | Farmers distrust "the computer" | Plain receipts every week; appeals through the Jal Sathi; an independent verifier signs the payment file |
+
 ---
 
 ## 9. Business model
@@ -424,6 +486,17 @@ For scale: Rajasthan's 205 over-exploited units in the GWRA 2023 annexure pump 1
 - **Jobs.** One trained Jal Sathi per ~100 pumps, ideally women from self-help groups.
 - **Replicability.** Any state moving farm feeders to daytime solar can use it: Maharashtra (Mukhyamantri Saur Krishi Vahini), Gujarat (Kisan Suryoday), Punjab, Haryana, Madhya Pradesh, Karnataka. The engine needs only the GWRA block row, weather and feeder data, all of which exist.
 - **SDGs.** 6 (water), 7 (clean energy), 2 (food), 13 (climate).
+
+### 13.1 If it is done: who benefits, and how much
+
+| Who | Benefit | Size (median feeder unless stated) |
+|---|---|---|
+| **Member farmer** | New cash income by DBT, no supply cut, daytime irrigation instead of night pumping, protection of the well they depend on | ₹6,271 a year (₹3,165–10,343) |
+| **Village** | Aquifer decline slows; drinking-water wells protected; a visible water budget; local jobs (Jal Sathi) | Stage of extraction 4–17 points lower than with daytime blocks alone (e.g. Bhojpura 145% → 129%) |
+| **DISCOM** | Verified flexibility toward RERC targets, lower purchase cost, avoided penalty; no cost unless verified | ₹1.94 lakh a year net, 63 kW verified peak relief |
+| **State government** | Measured water saving at a known price; uses existing schemes (MMKMUY, Atal Bhujal, PM-KUSUM, DBT) | ₹4.48 per m³ kept, under ₹12,000 per member |
+| **Environment** | Water left in over-exploited aquifers; more noon solar used; less fossil power at the morning peak | 1.49 lakh m³ and 151 t CO₂ a year per feeder |
+| **At 1,000 feeders** | One district-scale programme | 14.9 crore m³ of water a year, 63 MW of flexible demand, 63,000 farmers paid |
 
 ---
 
