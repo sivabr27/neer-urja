@@ -1,0 +1,145 @@
+openapi: 3.0.3
+info:
+  title: Neer-Urja reference API
+  version: 0.2.0
+  description: |
+    Interfaces a DISCOM (power company), a state groundwater programme and field systems use to work with Neer-Urja.
+    Reference implementation: api/server.js (Node, no dependencies). Run `node api/server.js`, then call http://localhost:8080/api/...
+    Prototype: one simulated 11 kV feeder in Dudu block (Jaipur, Rajasthan) built on real CGWB and NASA POWER data.
+    No authentication in the prototype; production uses OAuth2 client credentials per institution and mTLS for DISCOM systems.
+    Personal data: pumps are identified only by pseudonymous references (NU-<BLOCK>-<nnnn>); the mapping to AgriStack ID
+    and bank account stays with the state DBT system (DPDP Act 2023, purpose limitation).
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/health:
+    get:
+      summary: Service status and engine version
+      responses:
+        '200': { description: OK }
+  /api/block:
+    get:
+      summary: Block groundwater account (CGWB GWRA) and weather-based crop water need used for allowances
+      responses:
+        '200': { description: Block facts with sources }
+  /api/villages:
+    get:
+      summary: Per-village allowance screen, track and members on the feeder
+      description: kappa = sustainable allowance / standard crop need; a village needs kappa >= 1.10 to join the schedule-and-cap track.
+      responses:
+        '200':
+          description: Villages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  feeder: { type: string }
+                  villages:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        village_id: { type: string }
+                        name: { type: string }
+                        aquifer: { type: string, enum: [alluvial, hard rock] }
+                        pumps: { type: integer }
+                        supply_group: { type: string }
+                        status: { type: string, enum: [active, cropShift, lowCoverage, notJoined] }
+                        kappa: { type: number }
+                        members: { type: integer }
+                        stage_of_extraction_pct: { type: object }
+  /api/schedule:
+    get:
+      summary: Day-ahead schedule for the feeder (Tier-0 daytime blocks plus the member rule)
+      parameters:
+        - { name: season, in: query, schema: { type: string, enum: [rabi, late, summer], default: rabi } }
+      responses:
+        '200': { description: Schedule with hourly feeder load (MW) today vs Neer-Urja }
+  /api/flex/requests:
+    get:
+      summary: Flexibility requests received since start-up
+      responses:
+        '200': { description: List }
+    post:
+      summary: DISCOM asks members to cut (relief) or add (absorb) load in a window tomorrow
+      description: |
+        The answer is computed by the same engine as the console. Members' load is moved only within their water allowance,
+        tank or pond room, crop need and the feeder limit; anything that would break a rule is refused with the binding reason.
+        Payment is on verified kWh against the published Tier-0 blocks, never on the request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request_kw]
+              properties:
+                direction: { type: string, enum: [relief, absorb], default: relief }
+                season: { type: string, enum: [rabi, late, summer], default: rabi }
+                start_hour: { type: integer, minimum: 5, maximum: 17 }
+                hours: { type: integer, minimum: 1, maximum: 6 }
+                request_kw: { type: number, exclusiveMinimum: true, minimum: 0, maximum: 5000 }
+            example: { direction: relief, season: rabi, start_hour: 7, hours: 3, request_kw: 200 }
+      responses:
+        '201':
+          description: Offer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  request_id: { type: string }
+                  requested_kw: { type: integer }
+                  accepted_kw: { type: integer }
+                  refused_kw: { type: integer }
+                  members_could_provide_kw: { type: integer }
+                  binding_constraint: { type: string, nullable: true, enum: [baseline, feeder, waterCap, tankFull, served, noStorage, offline, nonparticipants] }
+                  expected_kwh: { type: integer }
+                  flex_price_inr_per_kwh: { type: number }
+                  indicative_payment_inr: { type: integer }
+        '400': { description: Invalid request, with a list of errors }
+  /api/meter-readings:
+    post:
+      summary: Ingest daily pump readings from GSM loggers, PM-KUSUM remote monitoring or smart meters
+      description: |
+        CSV (Content-Type text/csv) or a JSON array. Columns as in data/sample/pump_logs_sample.csv.
+        Each row is validated (format, ranges, implied power vs nameplate, kWh with zero run time). Valid rows are kept; the rest are returned with reasons.
+      requestBody:
+        content:
+          text/csv:
+            schema: { type: string }
+            example: |
+              pump_ref,feeder_ref,date,kwh,run_minutes,source,data_quality
+              NU-DUDU-0010,DUDU-11KV-F07,2024-12-01,3.63,39,logger_gsm,ok
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required: [pump_ref, feeder_ref, date, kwh, run_minutes, source, data_quality]
+                properties:
+                  pump_ref: { type: string, pattern: '^NU-[A-Z]+-\d{4}$' }
+                  feeder_ref: { type: string }
+                  date: { type: string, format: date }
+                  kwh: { type: number, minimum: 0 }
+                  run_minutes: { type: integer, minimum: 0, maximum: 1440 }
+                  source: { type: string, enum: [logger_gsm, pm_kusum_rms, smart_meter, manual_jal_sathi] }
+                  data_quality: { type: string, enum: [ok, gap, estimated] }
+      responses:
+        '200': { description: Counts of accepted and rejected rows, with errors }
+        '422': { description: Every row was rejected }
+  /api/settlements:
+    get:
+      summary: Season settlement (simulated rabi season) with the payment rule and per-pump lines
+      responses:
+        '200': { description: Totals and lines }
+  /api/settlements.csv:
+    get:
+      summary: DBT-ready payment file, one line per member per payer (state water programme; DISCOM flexibility credit)
+      responses:
+        '200':
+          description: CSV
+          content:
+            text/csv:
+              schema: { type: string }

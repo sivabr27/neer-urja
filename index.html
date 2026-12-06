@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neer-Urja · daytime farm power that also saves groundwater (Round 2 prototype)</title>
+<meta name="description" content="Neer-Urja: a water layer for daytime farm power in India. Working software prototype on real CGWB and NASA POWER data for Dudu block, Rajasthan. Team Bhoojal, BITSoM.">
+<link rel="stylesheet" href="app/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%230f2a36'/><path d='M32 12 C24 26 20 32 20 40 a12 12 0 0 0 24 0 c0-8-4-14-12-28z' fill='%237dd3e8'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Neer<span>-Urja</span></h1>
+    <span class="tag">Daytime farm power that also saves groundwater · Schneider Electric Yuva Yodha 2026 · Challenge 01 · Team Bhoojal, BITSoM</span>
+    <span class="meta" id="gen"></span>
+  </div>
+  <nav class="tabs" aria-label="Screens"></nav>
+</header>
+<main>
+  <section class="view" id="start"></section>
+  <section class="view" id="block"></section>
+  <section class="view" id="grid"></section>
+  <section class="view" id="field"></section>
+  <section class="view" id="mv"></section>
+  <section class="view" id="hood"></section>
+  <noscript><p>This prototype needs JavaScript. All results are also in results/r2_results.json.</p></noscript>
+</main>
+<footer>Open-source prototype (MIT). Real data: CGWB GWRA 2023, NASA POWER, MSP 2026-27. Farm, pump and payment records are simulated; no real person's data is used. Every number is tagged Real, Derived, Assumption or Simulated.</footer>
+<script src="core/engine.js"></script>
+<script src="core/realdata.js"></script>
+<script src="core/mv.js"></script>
+<script src="app/charts.js"></script>
+<script src="app/data.js"></script>
+<script src="app/arch.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

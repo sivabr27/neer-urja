@@ -1,0 +1,122 @@
+{
+ "block": {
+  "name": "JAIPUR DUDU",
+  "category": "OE",
+  "stage": 1.4863,
+  "areaHa": 187064,
+  "rechargeWorthyHa": 179087,
+  "rechargeHam": 6223.9,
+  "naturalDischargeHam": 622.4,
+  "extractableHam": 5601.5,
+  "irrigationHam": 5285.1,
+  "industrialHam": 86.7,
+  "domesticHam": 2953.53,
+  "totalExtractionHam": 8325.3,
+  "rechargeMm": 34.8,
+  "extractableMm": 31.3,
+  "extractionMm": 46.5,
+  "irrigationShare": 0.6348239703073764,
+  "domesticShare": 0.3547655940326475,
+  "overdraftHam": 2723.7999999999993
+ },
+ "etcOverride": {
+  "rabi": [
+   2.75,
+   3.65
+  ],
+  "late": [
+   3.53,
+   4.31
+  ],
+  "summer": [
+   8.31,
+   9.75
+  ]
+ },
+ "rechargeScale": 1.0285,
+ "modelledStageToday": 1.4863,
+ "r1Etc": {
+  "rabi": [
+   2.4,
+   3.2
+  ],
+  "late": [
+   3.8,
+   4.6
+  ],
+  "summer": [
+   4.8,
+   5.6
+  ]
+ },
+ "realEtcMean": {
+  "rabi": 3.2,
+  "late": 3.92,
+  "summer": 9.03
+ },
+ "source": {
+  "block": "CGWB, Dynamic Ground Water Resources of Rajasthan (as on 31 March 2023), block annexure; https://cgwb.gov.in/cgwbpnm/publication-detail/1293",
+  "weather": "NASA POWER (MERRA-2 / CERES) daily and hourly point data, https://power.larc.nasa.gov, fetched by data/pipeline/fetch_weather.py",
+  "method": "FAO-56 Penman-Monteith ET0; FAO-56 Kc for wheat sown 15 Nov (0.4 / 1.15 / 0.4) and Kc 1.0 for summer vegetables and fodder; effective rain = 80% of daily rain above 2 mm"
+ },
+ "stateContext": {
+  "stage2025": 1.4711,
+  "overExploited": 213,
+  "units": 302,
+  "source": "PIB, GWRA 2025"
+ },
+ "sunHourly": {
+  "January": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   74.8,
+   234.4,
+   389.5,
+   515.3,
+   604.7,
+   625.5,
+   570.2,
+   457,
+   296.8,
+   121.8,
+   6.4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "May": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   17.9,
+   132,
+   296,
+   477.8,
+   663,
+   794.3,
+   895.3,
+   859.5,
+   777,
+   632.5,
+   450.6,
+   266.6,
+   108.8,
+   10.1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

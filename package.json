@@ -1,0 +1,13 @@
+{
+  "name": "neer-urja",
+  "version": "0.2.0",
+  "description": "Neer-Urja: a water layer for daytime farm power in India. Round 2 working prototype (Schneider Electric Yuva Yodha 2026, Challenge 01).",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node tests/test_engine.cjs && node tests/test_r2.cjs",
+    "results": "node analysis/build_profile.cjs && node analysis/generate_results.cjs"
+  },
+  "engines": { "node": ">=18" }
+}
