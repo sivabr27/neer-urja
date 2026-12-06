@@ -26,7 +26,7 @@ How to read this document: every number carries its origin. **[Real]** = publish
 
 - The engine now runs on the real CGWB water account for Dudu and on real NASA POWER weather, turned into crop water need with the FAO-56 method, and is calibrated so that it reproduces Dudu's 148.63% today.
 - A full measurement and verification (M&V) engine: per-pump baselines, a control feeder, accuracy checks against the ASHRAE Guideline 14 standard used in energy-savings contracts, tests against gaming, a settlement rule and a bank-transfer (DBT) payment file.
-- Four role screens: DISCOM console, Jal Sathi (village operator) app, farmer's feature phone with Hindi audio, and the state's measure-and-pay screen.
+- An operator console a DISCOM or state programme could run (timetable, flexibility requests, registers, data ingest, verification, payment runs), with previews of the Jal Sathi (village operator) app and the farmer's feature phone with Hindi audio.
 - An open API with a validated data-ingest format, so a DISCOM or a PM-KUSUM remote-monitoring system can plug in.
 - 34 automated tests and 30 calibrated feeder draws plus 12 stress scenarios.
 
@@ -165,22 +165,27 @@ The prototype is the real "brain" of the system. In the field, the simulated far
 
 ## 4. What the prototype is and does (Round 2 build)
 
-Live at https://sivabr27.github.io/neer-urja/. Runs entirely in the browser; the same engine runs in the API server.
+Live at https://sivabr27.github.io/neer-urja/. It is built as the operator console a DISCOM or state groundwater programme would run every day (React + Vite, static build that hosts anywhere); the same engine runs in the API server. A role switch shows the programme operator, the DISCOM's DF/DSM cell, the state groundwater department and the Jal Sathi; each sees only its pages.
 
-| Screen | Who it is for | What you can do |
+| Page | Who it is for | What you can do |
 |---|---|---|
-| **Start here** | Everyone | The problem in four numbers, the four steps, headline results with P10–P90 ranges |
-| **1 · Real block: Dudu** | State, judges | The real CGWB account, real weather and crop water need, the calibration, each village's allowance build-up (waterfall), and which villages join |
-| **2 · Power company console** | DISCOM DF/DSM cell | A January day's feeder load (today / blocks / Neer-Urja); send a flexibility request (direction, window, kW) and see the offer and the refusal reason; the same call as API JSON; the 81-design price map; season results |
-| **3 · Jal Sathi + farmer** | Field | Offline-first enrolment with Hindi consent text (DPDP Act), AgriStack ID check, flow-test calculator with plausibility checks, sync queue; feature-phone mock-up that plays the 7 pm Hindi call, accepts keypresses 1/2/9, and shows weekly SMS receipts from the settlement engine |
-| **4 · Measure + pay** | State, verifier | The baseline fit for one pump, baseline vs metered weeks, accuracy table vs ASHRAE G14, the settlement (advances, true-up, payer split), gaming tests; sliders for compliance and inflators, re-run live; download the DBT payment file |
-| **5 · Under the hood** | Technical reviewers | Architecture, data provenance, API, stress tests, robustness table, tests and limits |
+| **Overview** | Operator | The day's numbers (water kept, verified peak relief, members, payments, state cost per m³); tomorrow's timetable with changed rows to acknowledge; feeder load on the same hour columns; a "needs attention" queue; village allowance meters; 30-feeder results |
+| **Tomorrow's schedule** | Operator, DISCOM | Railway-style timetable of each village's member pumps by hour, with peak and spare-solar bands; expand a village to its pumps; switch season and day; publish the plan (queues the 7 pm calls, notifies the DISCOM) |
+| **Flex requests** | DISCOM DF/DSM cell | Inbox of flexibility requests; each shows the offer and the reason for any refusal (water, tank, crop or wire limit) and the same call as API JSON; raise a new request evaluated live |
+| **Feeders** | Operator, state | 30 calibrated Dudu feeders with role (pilot, control, shadow, candidate), pass/fail and results |
+| **Villages & allowances** | Operator, state | Each village's allowance built from its CGWB recharge (waterfall), join or crop-shift track, stage of extraction today, with blocks alone and with Neer-Urja |
+| **Farmers** | Operator, Jal Sathi | 240-pump register with search and filters; per pump: schedule, weekly baseline vs metered use, payments |
+| **Data ingest** | Operator | Upload pump-logger or PM-KUSUM CSV files; row-by-row validation with reasons; connected sources and upload history |
+| **Verification** | State, verifier | Per-pump baseline fit, baseline vs metered weeks, accuracy vs ASHRAE G14, gaming tests, power analysis; sliders for compliance and inflators, re-run live |
+| **Settlements & DBT** | State | Weekly payment runs (80% advance, true-up at the lower confidence bound) to sign and send; season by farmer; download the DBT payment file |
+| **Field apps** | Field | The Jal Sathi's offline Android app (Hindi consent under the DPDP Act, AgriStack ID check, flow test, sync queue) and the farmer's keypad phone that plays the 7 pm Hindi call, takes keys 1/2/9 and shows the weekly SMS receipt |
+| **How it works** | Technical reviewers | The loop, architecture, real data and provenance, API, stress tests and limits, kept apart from the console |
 
 **Key features**
 
 - Every number is tagged Real, Derived, Assumption or Simulated on screen.
 - Refusal with a reason: a flexibility request that would break a water, tank, crop or wire limit is refused, and the console says which.
-- Hindi first: call script, consent and receipts in Hindi, with an English toggle.
+- Hindi first: call script, consent and receipts in Hindi, with the English shown alongside.
 - Works offline in the field: the Jal Sathi queue stores records locally and syncs when a network is available.
 - Open interfaces: REST API (OpenAPI spec), CSV ingest format for loggers and PM-KUSUM remote monitoring, DBT-ready payment file with pseudonymous IDs.
 - Reproducible: one command rebuilds every number from the real data; 34 automated tests.
@@ -319,6 +324,7 @@ Where no design passes, the binding rule is the state budget per member: too few
 | Part | Technology | Why |
 |---|---|---|
 | Engine, M&V, settlement | Plain JavaScript (runs in browser and Node.js), no libraries | One code base for app and server; auditable; zero licence cost |
+| Operator console | React 18 + Vite 5, hand-built SVG charts | Static build hosts anywhere (GitHub Pages today, a state data centre later); familiar to most Indian dev teams |
 | Web app | HTML, CSS, dependency-free SVG charts | Loads on low-end Android and slow networks; no build step |
 | API | Node.js built-in `http`, OpenAPI 3 spec | Any DISCOM or state system can integrate |
 | Data pipeline | Python 3.11, PyMuPDF (PDF parsing), requests | Re-fetch and re-parse public data |
