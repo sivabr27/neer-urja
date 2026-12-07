@@ -80,9 +80,10 @@ typography:
     lineHeight: 1.5
 rounded:
   tag: "3px"
-  sm: "6px"
-  md: "8px"
-  modal: "10px"
+  sm: "8px"
+  md: "12px"
+  step: "10px"
+  modal: "14px"
   pill: "11px"
 spacing:
   xs: "6px"
@@ -254,12 +255,12 @@ Flat by default. Depth comes from the ground/surface step and 1px hairlines. Sha
 
 ## Shapes
 
-Gently squared. Cards, strips, the drop zone and the TOC bar use 8px; buttons, inputs, nav items, tooltips and toasts 6px; provenance tags, count tags and acknowledge boxes 3px; status pills are full capsules (11px). Bar tracks and hour cells are 1–2px. The brand mark and loop icons are 7px rounded tiles of board yellow or loco blue. The peak window is drawn as a 135° hatch (`peak-2` 3px / near-white stripes), never a flat fill.
+Softly rounded (raised from 8px in round 3 to read friendlier to first-time users). Cards, strips, result tiles, the day track and the TOC bar use 12px; day steps and detail panels 10px; buttons, inputs, nav items, tooltips and toasts 8px; the tour card 14px; provenance tags, count tags and acknowledge boxes 3px; status pills are full capsules (11px). Bar tracks and hour cells are 1–2px. The brand mark and loop icons are 7px rounded tiles of board yellow or loco blue. The peak window is drawn as a 135° hatch (`peak-2` 3px / near-white stripes), never a flat fill.
 
 ## Components
 
 ### Buttons
-- **Shape:** 6px radius, 34px tall, 14px side padding, 13.5px/620 text, icon gap 7px.
+- **Shape:** 8px radius, 34px tall, 14px side padding, 13.5px/620 text, icon gap 7px.
 - **Primary:** loco blue with white text and a board-yellow icon; hover steps to `loco-2`. One per page head ("Review tomorrow's schedule", "Publish").
 - **Secondary:** white with `line` border; hover darkens the border and tints the fill.
 - **Ghost:** transparent, ink-2; hover `line-2` fill. Used for pagination and quiet actions.
@@ -275,7 +276,7 @@ Gently squared. Cards, strips, the drop zone and the TOC bar use 8px; buttons, i
 - **Count tag:** board yellow, uppercase 11px/750, 3px radius ("3 OPEN"). Sidebar count badges are vermilion circles with white numerals.
 
 ### Cards / Containers
-- **Corner Style:** 8px. **Background:** surface on ground. **Border:** 1px `line`. **Shadow:** none.
+- **Corner Style:** 12px. **Background:** surface on ground. **Border:** 1px `line`. **Shadow:** a faint resting lift (`0 1px 2px rgba(20,33,61,.05), 0 2px 8px rgba(20,33,61,.04)`).
 - **Header:** title + subline left, actions (link, provenance tag) right, 14px 18px 0 padding; body 12px 18px 16px. Lists inside cards run edge to edge with `line-2` row rules.
 
 ### KPI strip
@@ -322,3 +323,17 @@ Drawer 520px (680px wide) from the right with 18px 20px header, scrolling body a
 - **Don't** break the KPI strip into separate shadowed cards.
 - **Don't** put shadows on cards, tables or strips.
 - **Don't** hard-code chart colors that drift from the tokens; use `peak`, `ok` and `water` values.
+
+
+## Round 3 additions: the operating day
+
+The console is organised around one operating day, in the pattern of DERMS operator tools (programmes, events, settlement).
+
+- **Day track** (Today): six steps on a grid weighted by their hours (`minmax(112px, Nfr)`): 06:00 readings, 07–10 peak, 10–15 solar pumping, 15–18 DISCOM requests, 18:30 publish, 19:00 calls. States: done (ground tint, ok-green label), now (board-wash fill, board border, vermilion time marker inside the step), next (white). The picked step gets a 2px loco ring and opens a detail panel with "Jump clock" and "Open".
+- **Live clock**: the real IST time placed on the demo date (Tue 21 Jan 2025), shown as a capsule in the top bar with a pulsing ok dot; a board-yellow dot when the user has jumped the clock.
+- **Task list**: round 20px check circles (ok-green when done, struck-through title), a small time tag, one-line "why", and a ghost action button with an arrow.
+- **Result tiles**: three tiles, each with the main figure (26px) against DISCOM blocks and a smaller figure (17px) against today's night supply; provenance tag in a ruled footer.
+- **Event lifecycle**: Received → Offered → Scheduled → Delivered → Settled, as a five-dot track (ok-green done, board-yellow current). Compact form in tables; full form with an explanation line in the drawer. A five-column explainer strip sits above the events table on desktop.
+- **Live stream** (Meter data): rows slide in every few seconds, monospace time and pump ref, OK/Rejected pill, rejection reason in bad red on a warm tint.
+- **Page source line**: under every page title, a database glyph and one line saying where the page's numbers come from.
+- **Guided tour**: a loco-tinted scrim with a spotlight cut-out ringed in board yellow, and a white 14px card with step count, title, body, progress dots, Skip / Back / Next. Opens on the first visit; restart from the top-bar Tour button. Arrow keys and Escape work.

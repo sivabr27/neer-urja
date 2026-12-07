@@ -22,7 +22,8 @@ export default function Feeders() {
   ];
   return (
     <>
-      <PageHead title="Feeders" sub="30 Dudu feeders calibrated to the real block account. DU-07 is the paid pilot; matched control feeders measure what would have happened anyway.">
+      <PageHead title="Feeders" sub="All 30 Dudu feeders. DU-07 is the pilot; matched control feeders show what would have happened anyway, so savings are not over-counted."
+        src="Each feeder is simulated and calibrated to the real CGWB block account. Results are one run per feeder.">
         <Prov k="sim" note="Each feeder is a re-calibrated draw of the engine (240 pumps, 12 villages)." />
       </PageHead>
       <div className="kpis k4">

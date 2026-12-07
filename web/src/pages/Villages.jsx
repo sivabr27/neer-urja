@@ -30,7 +30,8 @@ export default function Villages({ q }) {
   ];
   return (
     <>
-      <PageHead title="Villages & allowances" sub="Each village's groundwater allowance is built from its own recharge with the CGWB water-balance method, then tightened from 140% to 100% of sustainable use over five years." >
+      <PageHead title="Villages & allowances" sub="How much groundwater each village may pump. The allowance comes from the village's own recharge (CGWB method) and tightens from 140% to 100% of safe use over five years."
+        src="Real: Dudu's CGWB block account and NASA POWER weather. Derived: village split and allowances. Simulated: pumps and use." >
         <Prov k="derived" note="Recharge calibrated so the block reproduces Dudu's real 148.63% stage of extraction." />
       </PageHead>
       <Card pad={false}><DataTable columns={cols} rows={vs} onRow={r => setSel(r.id)} selected={sel} search={r => r.name + ' ' + r.aquifer} pageSize={12}

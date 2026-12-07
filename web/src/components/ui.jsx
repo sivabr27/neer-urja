@@ -27,6 +27,12 @@ const P = {
   sort: 'M7 15l5 5 5-5M7 9l5-5 5 5',
   menu: 'M3 6h18M3 12h18M3 18h18',
   drop: 'M12 2C8 8 6 11 6 14a6 6 0 0 0 12 0c0-3-2-6-6-12z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',
+  play: 'M6 4l14 8-14 8z',
+  pause: 'M7 4h3v16H7zM14 4h3v16h-3z',
+  compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M16 8l-2 6-6 2 2-6z',
+  source: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
 };
 export const Icon = ({ name, size = 16, className = '' }) => (
   <svg className={'ico ' + className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[name] || ''} /></svg>
@@ -64,9 +70,22 @@ export const Card = ({ title, action, sub, children, className = '', pad = true 
   </section>
 );
 
-export const PageHead = ({ title, sub, children }) => (
-  <div className="page-head"><div><h1>{title}</h1>{sub && <p>{sub}</p>}</div><div className="page-actions">{children}</div></div>
+/* Every page says what it is for and where its numbers come from. */
+export const PageHead = ({ title, sub, src, children }) => (
+  <div className="page-head"><div><h1>{title}</h1>{sub && <p>{sub}</p>}{src && <p className="page-src"><Icon name="source" size={13} /><span>{src}</span></p>}</div><div className="page-actions">{children}</div></div>
 );
+
+/* Event lifecycle, as DERMS tools show it: one track from request to money. */
+export const STAGES = [['received', 'Received'], ['offered', 'Offered'], ['scheduled', 'Scheduled'], ['delivered', 'Delivered'], ['settled', 'Settled']];
+export function Stages({ value, compact, times = {} }) {
+  const k = STAGES.findIndex(s => s[0] === value);
+  if (value === 'declined') return <span className="pill pill-muted">Declined</span>;
+  return (
+    <ol className={'stages' + (compact ? ' compact' : '')} aria-label={'Stage: ' + (STAGES[k] || [, value])[1]}>
+      {STAGES.map(([id, l], j) => <li key={id} className={j < k ? 'done' : j === k ? 'now' : ''}><i />{(!compact || j === k) && <span>{l}{!compact && times[id] ? <small>{times[id]}</small> : null}</span>}</li>)}
+    </ol>
+  );
+}
 
 export const Btn = ({ kind = 'secondary', icon, children, ...p }) => (
   <button className={'btn btn-' + kind} {...p}>{icon && <Icon name={icon} />}{children}</button>
@@ -144,8 +163,8 @@ export function ToastProvider({ children }) {
 
 /* ---------- persisted state (stands in for a server on a static host) ---------- */
 export function useStored(key, init) {
-  const [v, setV] = useState(() => { try { const s = localStorage.getItem('nu2:' + key); return s ? JSON.parse(s) : (typeof init === 'function' ? init() : init); } catch { return typeof init === 'function' ? init() : init; } });
-  useEffect(() => { try { localStorage.setItem('nu2:' + key, JSON.stringify(v)); } catch { } }, [key, v]);
+  const [v, setV] = useState(() => { try { const s = localStorage.getItem('nu3:' + key); return s ? JSON.parse(s) : (typeof init === 'function' ? init() : init); } catch { return typeof init === 'function' ? init() : init; } });
+  useEffect(() => { try { localStorage.setItem('nu3:' + key, JSON.stringify(v)); } catch { } }, [key, v]);
   return [v, setV];
 }
 

@@ -10,7 +10,11 @@ const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/real/dudu_weather.jso
 const PROF = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/real/dudu_profile.json'), 'utf8'));
 const TARGET = PROF.block.stage;
 const SUMMER_SHARE = 0.15;   // share of farms irrigating a summer crop (assumption informed by small zaid area; tested 0.1-0.5)
-const BASE = { etcOverride: PROF.etcOverride, cropFracOverride: { summer: SUMMER_SHARE } };
+// Red-team revision (Dec 2026): the DISCOM pays at least 30% of its gross gain into the programme, so both payers pay.
+const DISCOM_FLOOR = 0.3;
+const BASE = { etcOverride: PROF.etcOverride, cropFracOverride: { summer: SUMMER_SHARE }, discomFloor: DISCOM_FLOOR };
+// Anti-gaming revision: flag at 1.15 x the peer median and cap flagged baselines at 0.9 x, so inflating never pays more than honesty.
+const MV_RULES = { flagRatio: 1.15, capRatio: 0.9 };
 const calibrated = extra => { const p = Object.assign({}, BASE, extra); p.rechargeScale = R.calibrate(N, p, TARGET).rechargeScale; return p; };
 const WATER_TOL = 0.10;   // planner may give up at most 10% of the best water saving to pay members more (stated rule)
 const planned = p => { const pl = N.plan(Object.assign({}, p, { waterTol: WATER_TOL })); return { pl, p: pl.best ? Object.assign({}, p, { flexPrice: pl.best.flexPrice, bonus: pl.best.bonus }) : null }; };
@@ -60,22 +64,39 @@ const scen = [
   ['noContract', 'No state water contract (DISCOM-only Plan B)', { waterFund: 0 }, false],
   ['fy27', 'FY2026-27 (no flexibility penalty yet)', { fy: '2026-27' }, false],
   ['year3', 'Glide path year 3 (allowance 120% of sustainable)', { allocYear: 3 }, false],
+  // Red-team additions
+  ['rebound0', 'No daytime rebound (daytime blocks add no pumping)', { dayRebound: 1.0 }, false],
+  ['rebound16', 'Daytime rebound 16%', { dayRebound: 1.16 }, false],
+  ['rebound39', 'Daytime rebound 39% (top of the solar-pump evidence)', { dayRebound: 1.39 }, false],
+  ['peakAware', 'DISCOM plans its own blocks to avoid the 07-10 peak', { blockPeakPenalty: 30 }, false],
+  ['over105', 'Over-irrigation only 5-20% (base 20-55%)', { overLo: 1.05, overHi: 1.20 }, true],
+  ['over110', 'Over-irrigation 10-30%', { overLo: 1.10, overHi: 1.30 }, true],
+  ['noFloor', 'No DISCOM floor (Round 2 first draft)', { discomFloor: 0 }, false],
+  ['year2', 'Glide path year 2 (allowance 130%)', { allocYear: 2 }, false],
+  ['year3budget16', 'Year 3 with a Rs 16,000 per member state budget', { allocYear: 3, publicCapPer: 16000 }, false],
+  ['year3budget20', 'Year 3 with a Rs 20,000 per member state budget', { allocYear: 3, publicCapPer: 20000 }, false],
+  ['year4', 'Glide path year 4 (allowance 110%)', { allocYear: 4 }, false],
 ];
 const scenarios = scen.map(([key, name, sc, recal]) => {
   const p = recal ? calibrated(Object.assign({ seed: illus.seed }, sc)) : Object.assign({}, P0, sc);
   const { pl, p: pp } = planned(p), rr = N.run(pp || Object.assign({}, p, { flexPrice: DESIGN.flexPrice, bonus: DESIGN.bonus })), x = rr.econ;
   return { key, name, feasible: !!pp, feasibleCount: pl.feasibleCount, prices: pp ? [pp.flexPrice, pp.bonus] : null, active: rr.checks.tier1Villages, partN: x.partN, netVsTier0: rd(x.netVsStagger), netVsToday: rd(x.netM3Saved), farmerNetPer: rd(x.farmerNetPer), discomNet: rd(x.discomNet), firmMW: rd(x.firmMW, 3), publicPerM3: rd(x.publicPerM3, 2),
+    peakToday: rd(rr.seasons.rabi.today.peakMWavg, 3), peakTier0: rd(rr.seasons.rabi.stagger.peakMWavg, 3), peakNeer: rd(rr.seasons.rabi.neer.peakMWavg, 3), publicPerMember: rd(x.publicCost / Math.max(1, x.partN)), discomPays: rd(x.discomPays),
     why: pp ? null : { water: rr.checks.water, service: rr.checks.service, discom: rr.checks.discom, budget: rr.checks.budget, enrolled: rr.checks.enrolled } };
 });
 log('scenarios done');
 
 // 4. Measurement and verification on the illustrative feeder plus a matched control feeder.
 const CTRL = calibrated({ seed: illus.seed + 100 }), resC = N.run(CTRL);
-const mvMain = MV.run({ treated: res, control: resC, weather: W, options: { bonus: DESIGN.bonus, flexPrice: DESIGN.flexPrice } });
+const mvMain = MV.run({ treated: res, control: resC, weather: W, options: Object.assign({ bonus: DESIGN.bonus, flexPrice: DESIGN.flexPrice }, MV_RULES) });
 // Monte Carlo over 50 independent M&V draws (shocks, noise, who games) for stable averages.
-const mc = Array.from({ length: 50 }, (_, i) => { const m = MV.run({ treated: res, control: resC, weather: W, options: { bonus: DESIGN.bonus, flexPrice: DESIGN.flexPrice, seed: 100 + i } });
+const mc = Array.from({ length: 50 }, (_, i) => { const m = MV.run({ treated: res, control: resC, weather: W, options: Object.assign({ bonus: DESIGN.bonus, flexPrice: DESIGN.flexPrice, seed: 100 + i }, MV_RULES) });
   return { cfRaw: m.counterfactual.uncorrectedBias, cfCor: m.counterfactual.correctedBias, cvW: m.accuracy.weeklyPump.cvrmse, cvS: m.accuracy.seasonPump.cvrmse, nmbe: m.accuracy.seasonPump.nmbe, feederBias: m.accuracy.feeder.bias, naive: m.naive.bias, capture: m.settlement.captureRate, overpay: m.settlement.overpayment,
     windNaive: m.gaming.windfallNaive, windOurs: m.gaming.windfallOurs, caught: m.gaming.caught, infl: m.gaming.inflators, fals: m.gaming.falseFlags, honest: m.gaming.honest, inflRatio: m.gaming.inflTrue > 0 ? m.gaming.inflPaid / m.gaming.inflTrue : NaN, honRatio: m.settlement.honestPaidVsTrue }; });
+// Hostile test: farmers irrigate in fixed turns that ignore weekly weather. Shows where the weather baseline breaks.
+const hostileRuns = Array.from({ length: 20 }, (_, i) => MV.run({ treated: res, control: resC, weather: W, options: Object.assign({ bonus: DESIGN.bonus, flexPrice: DESIGN.flexPrice, seed: 300 + i, logModel: 'turns' }, MV_RULES) }));
+const hq = f => rd(N.quantile(hostileRuns.map(f), 0.5), 3);
+const hostile = { model: 'fixed irrigation turns every 10-14 days, sized to the season average, ignoring weekly weather', seasonPumpCvRmse: hq(m => m.accuracy.seasonPump.cvrmse), weeklyPumpCvRmse: hq(m => m.accuracy.weeklyPump.cvrmse), seasonNmbe: hq(m => m.accuracy.seasonPump.nmbe), captureRate: hq(m => m.settlement.captureRate) };
 const mq = (k, d = 3) => [0.1, 0.5, 0.9].map(q => rd(N.quantile(mc.map(x => x[k]), q), d)), msum = k => mc.reduce((a, x) => a + x[k], 0);
 const power = MV.power({ effects: [0.05, 0.10, 0.15, 0.20, 0.25], reps: 4000 });
 const memberShares = MV.pumpsFromEngine(res, true).filter(p => p.member).map(p => p.saveShare), meanShare = memberShares.reduce((a, b) => a + b, 0) / Math.max(1, memberShares.length);
@@ -85,7 +106,7 @@ const mv = {
   accuracy: { counterfactualBiasUncorrected: mq('cfRaw'), counterfactualBiasCorrected: mq('cfCor'), weeklyPumpCvRmse: mq('cvW'), seasonPumpCvRmse: mq('cvS'), seasonNmbe: mq('nmbe'), feederBias: mq('feederBias'), naiveBias: mq('naive'), ashrae: { monthlyCvRmseMax: 0.15, monthlyNmbeMax: 0.05 } },
   settlement: { captureRate: mq('capture'), overpayment: mq('overpay'), main: { members: mvMain.settlement.members, paidWater: rd(mvMain.settlement.paidWater), advances: rd(mvMain.settlement.advances), recovered: rd(mvMain.settlement.recovered), paidFlex: rd(mvMain.settlement.paidFlex), trueSavedM3: rd(mvMain.settlement.trueSaved), verifiedM3: rd(mvMain.settlement.verifiedSaved), forfeited: rd(mvMain.settlement.forfeited), overrideWeeks: mvMain.settlement.overrideWeeks, gapWeeks: mvMain.settlement.gapWeeks } },
   gaming: { windfallNaive: rd(msum('windNaive') / mc.length), windfallOurs: rd(msum('windOurs') / mc.length), catchRate: rd(msum('caught') / Math.max(1, msum('infl')), 3), falseFlagRate: rd(msum('fals') / Math.max(1, msum('honest')), 3), inflatorPaidVsTrue: mq('inflRatio', 2), honestPaidVsTrue: mq('honRatio', 2) },
-  power, memberSaveShare: rd(meanShare, 3), options: mvMain.options
+  power, hostile, rules: MV_RULES, memberSaveShare: rd(meanShare, 3), options: mvMain.options
 };
 // Charts for the app: weekly baseline vs metered for the member feeder total, and one example pump.
 const memIdx = mvMain.treated.filter(p => p.member).map(p => p.id);
@@ -99,7 +120,7 @@ fs.writeFileSync(path.join(ROOT, 'results/dbt_settlement_sample.csv'), MV.dbtCsv
 // Sample logger file in the ingest format (daily rows for 5 member pumps, pilot season).
 const hdr = 'pump_ref,feeder_ref,date,kwh,run_minutes,source,data_quality';
 const sampleRows = [];
-memIdx.slice(0, 5).forEach(i => { const p = mvMain.treated[i]; mvMain.weeks.pilot.forEach((w, k) => { const l = mvMain.logs.Tpilot[i][k]; for (let d = 0; d < 7; d++) { const dt = new Date(Date.parse(w.start) + d * 864e5).toISOString().slice(0, 10); const kwh = l.kwh / 7 * (0.85 + ((i * 31 + k * 7 + d * 13) % 30) / 100); sampleRows.push([`NU-DUDU-${String(i).padStart(4, '0')}`, 'DUDU-11KV-F07', dt, kwh.toFixed(2), Math.round(kwh / p.kw * 60), 'logger_gsm', l.gap && d > 3 ? 'missing' : 'ok'].join(',')); } }); });
+memIdx.slice(0, 5).forEach(i => { const p = mvMain.treated[i]; mvMain.weeks.pilot.forEach((w, k) => { const l = mvMain.logs.Tpilot[i][k]; for (let d = 0; d < 7; d++) { const dt = new Date(Date.parse(w.start) + d * 864e5).toISOString().slice(0, 10); const kwh = l.kwh / 7 * (0.85 + ((i * 31 + k * 7 + d * 13) % 30) / 100); sampleRows.push([`NU-DUDU-${String(i).padStart(4, '0')}`, 'DUDU-11KV-F07', dt, kwh.toFixed(2), Math.round(kwh / p.kw * 60), 'logger_gsm', l.gap && d > 3 ? 'gap' : 'ok'].join(',')); } }); });
 fs.writeFileSync(path.join(ROOT, 'data/sample/pump_logs_sample.csv'), hdr + '\n' + sampleRows.join('\n') + '\n');
 log('M&V done');
 
@@ -117,6 +138,21 @@ const oeBlocks = blocksCsv.filter(c => c[c.length - 1] === 'OE'), oeIrr = oeBloc
 const scale = { oeBlocksParsed: oeBlocks.length, blocksParsed: blocksCsv.length, oeIrrigationDraftHam: rd(oeIrr),
   feeders1000: { feeders: 1000, waterM3: rd(1000 * stats.netVsTier0[1]), publicCr: rd(1000 * stats.publicCost[1] / 1e7, 1), capexCr: rd(1000 * stats.partN[1] * unit.loggerStarter / 1e7, 1), members: 1000 * stats.partN[1], peakMW: rd(1000 * stats.firmMW[1], 1) } };
 
+// 5b. Red-team context numbers: how much of Dudu's overdraft one feeder type closes, cost per m3 against today, farmer gain in context.
+const feederTodayM3 = N.SEASONS.reduce((a, s) => a + s.weeks * res.seasons[s.key].today.m3, 0);
+const duduIrrM3 = PROF.block.irrigationHam ? PROF.block.irrigationHam * 1e4 : null;
+const blk = blocksCsv.map(c => ({ stage: +c[16], irr: +c[10], extr: +c[13], extractable: +c[9], cat: c[17] }));
+const band = (lo, hi) => { const b = blk.filter(x => x.stage > lo && x.stage <= hi); return { blocks: b.length, irrigationHam: rd(b.reduce((a, x) => a + x.irr, 0)) }; };
+const context = {
+  feederTodayM3: rd(feederTodayM3), duduIrrigationM3: duduIrrM3 ? rd(duduIrrM3) : null,
+  duduFeederEquivalents: duduIrrM3 ? rd(duduIrrM3 / feederTodayM3, 1) : null,
+  duduOverdraftM3: rd((PROF.block.totalExtractionHam - PROF.block.extractableHam) * 1e4),
+  publicPerM3VsToday: rd(e.publicCost / Math.max(1, e.netM3Saved), 2), publicPerM3VsTodayMedian: rd(stats.publicCost[1] / Math.max(1, stats.netVsToday[1]), 2),
+  farmerWeeklyGain: rd(stats.farmerNetPer[1] / N.SEASONS.reduce((a, s) => a + s.weeks, 0)), wheatRevenuePerHa: N.SEASONS[0].revHa, memberMeanHa: rd(e.partArea / Math.max(1, e.partN), 2),
+  stageBands: { upTo100: band(-1, 100), from100to130: band(100, 130), above130: band(130, 1e9) }
+};
+if (duduIrrM3) { context.closedShareVsTier0 = rd(context.duduFeederEquivalents * stats.netVsTier0[1] / context.duduOverdraftM3, 4); context.closedShareVsToday = rd(context.duduFeederEquivalents * stats.netVsToday[1] / context.duduOverdraftM3, 4); }
+
 // 6. R1 vs R2: what real data changed.
 const r1 = N.run({});
 const compare = {
@@ -129,7 +165,7 @@ const compare = {
 const out = {
   generated: new Date().toISOString().slice(0, 10), engine: N.VERSION, runtimeSeconds: rd((Date.now() - t0) / 1000, 1),
   block: PROF.block, profile: { etcOverride: PROF.etcOverride, summerShare: SUMMER_SHARE, sunHourly: PROF.sunHourly, source: PROF.source, stateContext: PROF.stateContext },
-  robustness: { draws: 30, pass: ok.length, stats, rows, flexPositive: ok.filter(x => x.prices[0] > 0).length, waterTol: WATER_TOL },
+  robustness: { draws: 30, pass: ok.length, stats, rows, discomFloor: DISCOM_FLOOR, flexPositive: ok.filter(x => x.prices[0] > 0).length, waterTol: WATER_TOL },
   illustrative: { seed: illus.seed, params: { seed: illus.seed, rechargeScale: P0.rechargeScale, flexPrice: DESIGN.flexPrice, bonus: DESIGN.bonus }, controlParams: { seed: CTRL.seed, rechargeScale: CTRL.rechargeScale }, feasibleDesigns: PLAN.feasibleCount, planGrid, axis: N.AXIS,
     feeder: { pumps: DESIGN.pumps || 240, villages: 12, active: ck.tier1Villages, cropShift: ck.cropShiftVillages, lowCoverage: ck.lowCoverageVillages, notJoined: ck.notJoinedVillages, members: e.partN, memberHa: rd(e.partArea, 1), feederHa: rd(e.feederArea, 1) },
     water: { netVsTier0: rd(e.netVsStagger), netVsToday: rd(e.netM3Saved), m3PerHa: rd(e.m3PerHa), tier0VsToday: rd(-e.grossStag * 0.9) },
@@ -139,7 +175,7 @@ const out = {
     checks: { feasible: ck.feasible, water: ck.water, service: ck.service, discom: ck.discom, budget: ck.budget },
     seasons: seasonRows, profiles, villages, refusal: { reliefRabi: ladder('relief', 'rabi'), absorbRabi: ladder('absorb', 'rabi') } },
   scenarios, mv, mvExample: { farm: exampleFarm, shadow: exampleShadow, pilot: examplePilot, lines: exampleLines, feederWeekly },
-  costs: { unit, shadowPilot: shadow, paidPilot: paid, perFeederYear, prototypeCashInr: 0 }, scale, compare
+  context, costs: { unit, shadowPilot: shadow, paidPilot: paid, perFeederYear, prototypeCashInr: 0 }, scale, compare
 };
 fs.writeFileSync(path.join(ROOT, 'results/r2_results.json'), JSON.stringify(out, null, 1));
 const weatherLite = { site: W.site, source: W.source, method: W.method, representativeWeeks: W.representativeWeeks, sunHourly: W.sunHourly, rabiSeasons: W.rabiSeasons,

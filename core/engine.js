@@ -50,6 +50,10 @@
     rechargeScale: 1, etcOverride: null, cropFracOverride: null,
     // water allocation
     rechargeCase: 'mid', allocYear: 1, glideStart: 1.40, glideYears: 5, otherShare: 0.4, returnFlow: 0.10, dayRebound: 1.08,
+    // habitual over-irrigation range (farm draws uniformly in [overLo, overHi]); blockPeakPenalty (Rs/kWh) makes the
+    // DISCOM's own block plan also avoid the winter-morning peak; discomFloor = share of the DISCOM's gross gain it
+    // must pay into the programme (R2 red-team revisions; defaults reproduce R1).
+    overLo: 1.2, overHi: 1.55, blockPeakPenalty: 0, discomFloor: 0,
     meterSd: 0.07, meterMargin: 0.05, compliance: 0.9, eligibleCover: 1.0, kappaMin: 1.10, onRamp: true, cropShift: 0,
     // enrolment: 'village' = gram-sabha group contract with individual opt-out; 'individual' = PBPK-style sign-up
     enrolMode: 'village', enrolCentre: 150, enrolScale: 80, maxEnrol: 0.6, optOut: 0.1,
@@ -124,7 +128,7 @@
       const eff = 0.36 + r() * 0.14, lift = v.depth + 6 + r() * 6;
       const area = Math.max(0.5, Math.exp(Math.log(1.5) + 0.45 * gauss(r))) * (v.hard ? 0.7 : 1);
       // A fixed number of draws per pump, so changing one share never reshuffles the other attributes.
-      const us = r(), ut = r(), uc = r(), um = r(), etcF = r(), sowU = r(), cropU = r(), trust = r(), over = 1.2 + r() * 0.35;
+      const us = r(), ut = r(), uc = r(), um = r(), etcF = r(), sowU = r(), cropU = r(), trust = r(), over = p.overLo + r() * (p.overHi - p.overLo);
       const meterErr = gauss(r) * p.meterSd, online = r() < p.onlineProb, respond = r(), ovU = [r(), r(), r()], shiftU = r();
       const storage = us < p.storage;
       // Small HDPE/ferrocement tank (under a day of water) or a lined farm pond (Khet Talai minimum 400 m3).
@@ -223,7 +227,7 @@
     let best = null;
     for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) for (let c = 0; c < 7; c++) {
       let cost = 0;
-      for (let hod = 0; hod < 24; hod++) { const l = prof[0][a][hod] + prof[1][b][hod] + prof[2][c][hod]; cost += Math.min(l, capKW) * sig[24 + hod].price + Math.max(0, l - capKW) * 50; }
+      for (let hod = 0; hod < 24; hod++) { const l = prof[0][a][hod] + prof[1][b][hod] + prof[2][c][hod]; cost += Math.min(l, capKW) * sig[24 + hod].price + Math.max(0, l - capKW) * 50 + (SEASONS[k].morningPeak && hod >= 7 && hod < 10 ? p.blockPeakPenalty * l : 0); }
       if (!best || cost < best.cost - 1e-9) best = { cost, s: [starts[a], starts[b], starts[c]] };
     }
     return best.s;
@@ -573,9 +577,11 @@
     const waterContract = p.waterFund * bonusPay;
     const levelling = levelHa * p.levelCost, shiftPayments = shiftHa * p.shiftPay;
     const topUp = Math.max(0, -avoided);
-    const discomPays = flexPay + (bonusPay - waterContract);
-    const discomGross = avoided + topUp + reg.counted, discomNet = discomGross - discomPays;
-    const publicCost = waterContract + prog.total + levelling + shiftPayments + topUp;
+    const discomGross = avoided + topUp + reg.counted;
+    // Floor: the DISCOM pays at least discomFloor x its gross gain; anything above its flex credits funds the programme.
+    const discomContribution = Math.max(0, p.discomFloor * Math.max(0, discomGross) - flexPay - (bonusPay - waterContract));
+    const discomPays = flexPay + (bonusPay - waterContract) + discomContribution, discomNet = discomGross - discomPays;
+    const publicCost = waterContract + prog.total + levelling + shiftPayments + topUp - discomContribution;
     const farmerGross = farmerGross0 + shiftPayments;
     const farmerCosts = partN * p.farmerCost + tankN * p.tankOM + shiftHa * p.shiftRevLoss;
     // Yield proxy: Ky x change in crop-water coverage vs today x seasonal revenue per ha (participants only).
@@ -599,7 +605,7 @@
       tier0, tier1, avoided, offeredMW, dispatchMW, reg, regToProgramme: p.regShare * reg.counted, firmMW, absorbMW, peakShaved, peakShavedStag,
       flexPay, bonusPay, farmerGross, farmerCosts, yieldChange, farmerNet, levelHa, shiftHa, levelling, shiftPayments, publicCost,
       farmerGrossPer: partN ? farmerGross0 / partN : 0, farmerNetPer: partN ? partCash / partN : 0, farmerNetHa: partArea ? partCash / partArea : 0, farmerNetPerYield: partN ? partNet / partN : 0, yieldPer: partN ? yieldChange / partN : 0,
-      prog, waterContract, topUp, discomPays, discomGross, discomNet, discomShareOk: discomGross > 1e-6 ? discomNet >= p.discomShare * discomGross - 1e-6 : discomPays <= 1e-6,
+      prog, waterContract, topUp, discomContribution, discomPays, discomGross, discomNet, discomShareOk: discomGross > 1e-6 ? discomNet >= p.discomShare * discomGross - 1e-6 : discomPays <= 1e-6,
       fundingGap: Math.max(0, p.discomShare * Math.max(0, discomGross) - discomNet), trc: resCost > 0 ? avoided / resCost : 0, trcWithYield: resCost > 0 ? (avoided + yieldChange) / resCost : 0, rim: rimDen > 0 ? (avoided + reg.counted) / rimDen : 0,
       socialNet: avoided - resCost + shiftHa * p.shiftRevLoss, socialNetWithYield: avoided + yieldChange - resCost + shiftHa * p.shiftRevLoss,
       grossM3Saved: gross, netM3Saved: gross * (1 - p.returnFlow), grossVsStagger: grossVsStag, netVsStagger: netVsStag, grossStag,

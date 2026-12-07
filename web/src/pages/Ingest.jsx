@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { ING, run, num, R, WX } from '../lib/model.js';
+import React, { useEffect, useRef, useState } from 'react';
+import { ING, run, num, R, WX, pumpRef, farmers } from '../lib/model.js';
 import sample from '../../../data/sample/pump_logs_sample.csv?raw';
 import { Card, PageHead, Btn, Pill, Icon, DataTable, useToast, useStored, Prov, Dl, Empty } from '../components/ui.jsx';
 import { useApp } from '../App.jsx';
@@ -13,6 +13,42 @@ const CONNECTORS = [
   ['NASA POWER weather', 'api', 'Daily and hourly weather for FAO-56 crop water need', 'live', `${WX.monthly[WX.monthly.length - 1].month} (latest month)`],
   ['CGWB GWRA block account', 'file', 'Recharge, extraction, stage of extraction (288 units)', 'live', 'GWRA 2023 · Dudu 148.63%'],
 ];
+
+/* Readings as they arrive. In a pilot this is the logger gateway; here the engine's simulated pumps report every few seconds,
+   and roughly one in twelve readings breaks a rule so the checks are visible. */
+function LiveStream() {
+  const fs = useRef(farmers().filter(f => f.member)).current;
+  const pumps = run().population.pumps;
+  const [rows, setRows] = useState([]);
+  const [on, setOn] = useState(true);
+  const [tot, setTot] = useState({ ok: 1434, bad: 3 });
+  const n = useRef(0);
+  useEffect(() => {
+    if (!on) return;
+    const add = (ago = 0) => {
+      const k = n.current++, f = fs[(k * 17 + 5) % fs.length], bad = k % 12 === 7;
+      const mins = 60 + ((k * 37) % 240), kwh = +(f.kw * mins / 60 * (0.78 + ((k * 13) % 20) / 100) * (bad ? 1.9 : 1)).toFixed(1);
+      const x = { pump_ref: f.ref, feeder_ref: 'DUDU-11KV-F07', date: '2025-01-21', kwh: String(kwh), run_minutes: String(mins), source: k % 3 ? 'logger_gsm' : 'pm_kusum_rms', data_quality: 'ok' };
+      const e = ING.validateReading(x, pumps[f.i] && pumps[f.i].kw);
+      const t = new Date(Date.now() - ago * 1000 + 5.5 * 3600e3);
+      setRows(r => [{ id: k, at: `${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}:${String(t.getUTCSeconds()).padStart(2, '0')}`, name: f.name, village: f.village, ...x, errors: e }, ...r].slice(0, 7));
+      setTot(t0 => e.length ? { ...t0, bad: t0.bad + 1 } : { ...t0, ok: t0.ok + 1 });
+    };
+    if (!n.current) for (let j = 6; j >= 0; j--) add(j * 9); else add(); const t = setInterval(() => add(), 2600); return () => clearInterval(t);
+  }, [on]);
+  return (
+    <Card title="Arriving now" sub="Readings from member pumps, checked the moment they land" action={<Btn kind="ghost" icon={on ? 'pause' : 'play'} onClick={() => setOn(!on)}>{on ? 'Pause' : 'Resume'}</Btn>} pad={false}>
+      <div className="stream-sum"><span><i className={'live-dot' + (on ? '' : ' off')} />{on ? 'Live' : 'Paused'}</span><span><b>{num(tot.ok)}</b> accepted today</span><span><b className={tot.bad ? 't-bad' : ''}>{tot.bad}</b> rejected</span></div>
+      <ul className="stream" data-tour="stream">{rows.map(r => <li key={r.id} className={r.errors.length ? 'bad' : ''}>
+        <span className="st-t mono">{r.at}</span>
+        <div><b className="mono">{r.pump_ref}</b><span>{r.name} · {r.village}</span></div>
+        <span className="st-v">{r.kwh} kWh · {r.run_minutes} min</span>
+        {r.errors.length ? <Pill tone="bad">Rejected</Pill> : <Pill tone="ok">OK</Pill>}
+        {r.errors.length ? <p className="st-e">{r.errors.join('; ')}</p> : null}
+      </li>)}</ul>
+    </Card>
+  );
+}
 
 export default function Ingest() {
   const { acks, setAcks } = useApp();
@@ -36,11 +72,13 @@ export default function Ingest() {
   const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' })); a.download = 'neer-urja_meter_template.csv'; a.click(); };
   return (
     <>
-      <PageHead title="Data ingest" sub="Meter readings from loggers, PM-KUSUM remote monitoring, smart meters and Jal Sathis. Every row is validated before it can count toward a payment.">
+      <PageHead title="Meter data" sub="Pump readings from loggers, PM-KUSUM remote monitoring, DISCOM meters and Jal Sathis. A reading counts toward a payment only after it passes every check."
+        src="Readings are simulated from the engine's pumps. Weather (NASA POWER) and the block account (CGWB) are real feeds.">
         <Btn icon="download" onClick={dl}>CSV template</Btn>
       </PageHead>
       <div className="grid-main">
         <div className="stack">
+          <LiveStream />
           <Card title="Upload meter readings" sub="CSV with pump_ref, feeder_ref, date, kwh, run_minutes, source, data_quality">
             <div className={'drop' + (drag ? ' over' : '')} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); onFile(e.dataTransfer.files[0]); }}
               onClick={() => file.current.click()} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && file.current.click()}>

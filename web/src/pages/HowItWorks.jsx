@@ -18,7 +18,8 @@ export default function HowItWorks() {
   const r = run(), modelled = r.aquifer.reduce((a, u) => a + u.today.total, 0) / r.aquifer.reduce((a, u) => a + u.EGR, 0);
   return (
     <div className="how">
-      <PageHead title="How it works" sub="The engine behind the console, the real data it runs on, how a DISCOM or state system plugs in, and where it fails." />
+      <PageHead title="How it works" sub="The engine behind the console, the real data it runs on, how a DISCOM or state system plugs in, and where it fails."
+        src="Every number in the console carries a tag: Real, Derived, Simulated or Assumption. This page lists the sources." />
       <nav className="toc" aria-label="On this page">{TOC.map(([id, t]) => <a key={id} href={'#/how'} onClick={e => { e.preventDefault(); document.getElementById('h-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{t}</a>)}</nav>
 
       <section id="h-loop" className="how-s"><h2>The loop</h2>
@@ -55,7 +56,7 @@ export default function HowItWorks() {
         <Card pad={false}><table className="tbl"><tbody>
           <tr><td><Prov k="real" /></td><td>CGWB block groundwater account (288 units parsed; Dudu 148.63%); state 147.11%, 213 of 302 units over-exploited; NASA POWER daily and hourly weather Oct 2022–Jun 2025; RERC DF/DSM 2026; Rajasthan peak 19,165 MW; MMKMUY ₹12,000; MSP 2026-27</td></tr>
           <tr><td><Prov k="derived" /></td><td>FAO-56 crop water need; recharge calibration; village allowances; prices from the 81-design planner</td></tr>
-          <tr><td><Prov k="verified" /></td><td>Savings and peak relief after the control-feeder correction and the lower confidence bound</td></tr>
+          <tr><td><Prov k="verified" /></td><td>Reserved for the pilot: savings and peak relief measured on real meters after the control-feeder correction. Nothing in this prototype is verified yet, so those numbers carry the Simulated tag.</td></tr>
           <tr><td><Prov k="assumed" /></td><td>Summer cropping 15%; pump sizes and heads; over-pumping; storage share; enrolment; unit costs (logger ₹6,000, flow test ₹400, Jal Sathi ₹7,000/month). Full register in docs/ASSUMPTIONS.md</td></tr>
           <tr><td><Prov k="sim" /></td><td>30 feeders of 240 pumps in 12 villages; farmer register; pump logs; payments. No real person's data.</td></tr>
         </tbody></table></Card>

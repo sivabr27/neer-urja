@@ -15,7 +15,7 @@ export const HOURS = Array.from({ length: 24 }, (_, h) => h);
 export const isPeak = h => h >= 7 && h < 10;
 export const isSolar = h => h >= 10 && h < 15;
 
-export function HourChart({ series, height = 200, hline, hlineLabel, unit = 'kW', yMax, armature }) {
+export function HourChart({ series, height = 200, hline, hlineLabel, unit = 'kW', yMax, armature, now }) {
   const [hover, setHover] = useState(null);
   const W = 960, H = height;
   const max = yMax || nice(Math.max(hline || 0, ...series.flatMap(s => s.values)) * 1.08);
@@ -32,7 +32,9 @@ export function HourChart({ series, height = 200, hline, hlineLabel, unit = 'kW'
           {hline != null && <line x1={0} x2={W} y1={y(hline)} y2={y(hline)} className="hline" />}
           {series.map(s => <polyline key={s.name} points={s.values.map((v, h) => `${x(h)},${y(v)}`).join(' ')} fill="none" stroke={s.color} strokeWidth={s.width || 2} strokeDasharray={s.dash ? '5 4' : null} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />)}
           {hover != null && <line x1={x(hover)} x2={x(hover)} y1={0} y2={H} className="cursor" />}
+          {now != null && <line x1={now * W / 24} x2={now * W / 24} y1={0} y2={H} className="nowline" />}
         </svg>
+        {now != null && <span className="hc-now" style={{ left: `${now / 24 * 100}%` }}>now</span>}
         {hline != null && hlineLabel && <span className="hc-hl" style={{ top: y(hline) / H * height - 16 }}>{hlineLabel}</span>}
         <div className="hc-x">{HOURS.map(h => <span key={h}>{String(h).padStart(2, '0')}</span>)}</div>
         {hover != null && <div className="tip" style={{ left: `${(hover + 0.5) / 24 * 100}%` }}>

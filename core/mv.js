@@ -40,6 +40,7 @@
     inflateBy: 0.25,         // how much extra they pump (+25%)
     flagRatio: 1.2,          // flag if method-adjusted water per mm of crop need exceeds 1.2 x the village peer median
     capRatio: 1.1,           // a flagged baseline is capped at 1.1 x the peer median (the farm keeps a 10% margin)
+    logModel: 'weather',     // 'weather' = pumping follows daily crop need; 'turns' = hostile test: fixed irrigation turns every 10-14 days
     bonus: 2.0, flexPrice: 3.5
   };
 
@@ -69,11 +70,16 @@
     const outage = weeks.map(w => w.days.map(() => r() < o.outageDays));
     return pumps.map(p => {
       const inflate = opt.shadow && p.inflator ? 1 + o.inflateBy : 1;
+      // Hostile log model: the farmer irrigates in fixed turns (every 10-14 days, two days per turn) sized to the season's
+      // average need, ignoring week-to-week weather. A weather regression should do badly here.
+      const allDays = weeks.flatMap(w => w.days), avgNeed = mean(allDays.map(d => Math.max(0, d.etc - d.effRain)));
+      const hostile = o.logModel === 'turns', period = hostile ? 10 + Math.floor(r() * 5) : 12, phase = hostile ? Math.floor(r() * period) : 0; let dayNo = 0;
       const out = weeks.map((w, wi) => {
         let m3 = 0, habit = 0;
         w.days.forEach((d, di) => {
           if (outage[wi][di]) return;
-          const need = p.area * 10 * Math.max(0, d.etc - d.effRain) / p.irrEff;
+          const turn = (dayNo++ + phase) % period < 2;
+          const need = o.logModel === 'turns' ? (turn ? p.area * 10 * avgNeed * period / 2 / p.irrEff : 0) : p.area * 10 * Math.max(0, d.etc - d.effRain) / p.irrEff;
           const h = need * p.over * (1 + shocks.feeder + shocks.region + vShock[p.v]) * Math.max(0.2, 1 + gauss(r) * o.dailyNoise);
           const cap = p.flow * 6;   // six-hour supply block
           habit += Math.min(cap, h * inflate);

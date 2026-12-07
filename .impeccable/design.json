@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Neer-Urja operator console",
+  "extensions": {
+    "colorMeta": {
+      "loco": { "role": "primary", "displayName": "Loco Blue", "canonical": "#14213d", "tonalRamp": ["#0b1326", "#14213d", "#1c2c4f", "#2a3b62", "#4a5a7e", "#8592ae", "#c7cfe0", "#eef1f7"] },
+      "board": { "role": "primary", "displayName": "Station-Board Yellow", "canonical": "#f2c200", "tonalRamp": ["#5c4900", "#7a5b00", "#8a6a00", "#c9a200", "#f2c200", "#f7d955", "#fff4c2", "#fffbe8"] },
+      "water": { "role": "secondary", "displayName": "Water Teal", "canonical": "#0b6e8a", "tonalRamp": ["#053544", "#085066", "#0b6e8a", "#3a8ea6", "#78b2c3", "#b0d4de", "#d7ebf0", "#f3f9fa"] },
+      "peak": { "role": "tertiary", "displayName": "Peak Vermilion", "canonical": "#c4400b", "tonalRamp": ["#5e1f05", "#8a2f08", "#c4400b", "#dd6a3b", "#eb9c7a", "#f3c9b3", "#fde6db", "#fff6f1"] },
+      "solar": { "role": "tertiary", "displayName": "Spare-Solar Band", "canonical": "#fff3c4", "tonalRamp": ["#5c4900", "#8a6a00", "#c9a200", "#efdc8e", "#fbeebb", "#fff3c4", "#fff7d6", "#fffbe8"] },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#f3f4f1" },
+      "surface": { "role": "neutral", "displayName": "Work Surface", "canonical": "#ffffff" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#dfe2dc" },
+      "line-2": { "role": "neutral", "displayName": "Inner Hairline", "canonical": "#eceee9" },
+      "ink": { "role": "neutral", "displayName": "Loco Ink", "canonical": "#14213d", "tonalRamp": ["#14213d", "#2a3b62", "#48526a", "#6b7387", "#8592ae", "#c4c9d4", "#dfe2dc", "#f3f4f1"] },
+      "off-schedule": { "role": "neutral", "displayName": "Off-schedule Slate", "canonical": "#9aa6bf" },
+      "series-today": { "role": "neutral", "displayName": "Today Series Grey", "canonical": "#9aa3b5" },
+      "series-blocks": { "role": "neutral", "displayName": "Daytime Blocks Slate", "canonical": "#5b6478" },
+      "ok": { "role": "status", "displayName": "Verified Green", "canonical": "#276a43" },
+      "bad": { "role": "status", "displayName": "Limit Red", "canonical": "#b42318" },
+      "warn": { "role": "status", "displayName": "Assumption Amber", "canonical": "#9a4507" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Page Headline", "purpose": "Page titles only; drawer titles 17px/700/92%, read-mode section heads 19px/700/90%." },
+      "figure": { "displayName": "Condensed Figure", "purpose": "KPI values and figure blocks; condensed width, tabular numerals, unit beside in 14px ink-3." },
+      "title": { "displayName": "Card Title", "purpose": "Card headings with a 12.5px ink-3 subline." },
+      "body": { "displayName": "Body", "purpose": "UI text at 14px; tables 13.5px; captions 12-12.5px; prose capped at 78-80ch." },
+      "label": { "displayName": "Column Label", "purpose": "Uppercase table and timetable headers, top-bar context keys." },
+      "hour-numeral": { "displayName": "Hour Numeral", "purpose": "00-23 column heads and chart x-axis, condensed to 70% width." },
+      "mono": { "displayName": "Mono", "purpose": "Pump refs and code blocks." }
+    },
+    "shadows": [
+      { "name": "tooltip", "value": "0 6px 18px rgba(20,33,61,.22)", "purpose": "Chart hover tip (provenance tip uses 0 6px 20px rgba(20,33,61,.25))." },
+      { "name": "drawer", "value": "-12px 0 40px rgba(20,33,61,.18)", "purpose": "Right-side detail drawer." },
+      { "name": "nav-drawer", "value": "12px 0 40px rgba(20,33,61,.3)", "purpose": "Off-canvas sidebar under 960px." },
+      { "name": "modal", "value": "0 20px 60px rgba(20,33,61,.3)", "purpose": "Centered confirmation modal." },
+      { "name": "toast", "value": "0 10px 30px rgba(20,33,61,.3)", "purpose": "Bottom-right toast." },
+      { "name": "segment-thumb", "value": "0 1px 2px rgba(20,33,61,.12)", "purpose": "Selected option in a segmented control." },
+      { "name": "focus-ring", "value": "outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d", "purpose": "Global :focus-visible treatment." }
+    ],
+    "motion": [
+      { "name": "ease-out-quint-ish", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Drawer slide, modal pop, toast slide, nav drawer, bar width." },
+      { "name": "hover", "value": "0.15s", "purpose": "Background and border transitions on buttons, nav items, drop zone." },
+      { "name": "row-update", "value": "background 0.25s", "purpose": "Timetable rows update in place." },
+      { "name": "overlay-in", "value": "0.18-0.25s", "purpose": "Scrim fade, drawer slide (translateX 32px), modal pop (scale .97)." },
+      { "name": "reduced-motion", "value": "animation: none; transition: none", "purpose": "All motion off under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1280px", "purpose": "KPI strip 3-up; right rail drops below main column." },
+      { "name": "tablet", "value": "960px", "purpose": "Off-canvas sidebar; KPIs 2-up; grids stack; timetable scrolls with fixed 22px hours." },
+      { "name": "phone", "value": "600px", "purpose": "Tighter armature; hour chart leaves armature; every third hour labelled." }
+    ],
+    "armature": {
+      "full": "176px repeat(24, minmax(18px, 1fr)) 150px",
+      "compact": "140px repeat(24, minmax(14px, 1fr)) 96px",
+      "phone-full": "150px repeat(24, 24px) 104px",
+      "phone-compact": "124px repeat(24, 20px) 84px",
+      "peakHours": "07-09 (07:00-10:00)",
+      "solarHours": "10-14 (10:00-15:00)",
+      "peakHatch": "repeating-linear-gradient(135deg, #fde6db 0 3px, #fff6f1 3px 7px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per page head; loco blue with a yellow icon.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2 11 13M22 2l-7 20-4-9-9-4z\"/></svg>Review tomorrow's schedule</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 6px; font-family: Archivo, system-ui, sans-serif; font-size: 13.5px; font-weight: 620; cursor: pointer; border: 1px solid #dfe2dc; background: #fff; color: #14213d; transition: background .15s, border-color .15s, transform .1s; } .ds-btn-primary { background: #14213d; border-color: #14213d; color: #fff; } .ds-btn-primary svg { color: #f2c200; } .ds-btn-primary:hover { background: #1c2c4f; border-color: #1c2c4f; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default bordered white action.",
+      "html": "<button class=\"ds-btn2\">DBT file</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 6px; font-family: Archivo, system-ui, sans-serif; font-size: 13.5px; font-weight: 620; cursor: pointer; border: 1px solid #dfe2dc; background: #fff; color: #14213d; transition: background .15s, border-color .15s; } .ds-btn2:hover { border-color: #bfc5cf; background: #fafbf9; } .ds-btn2:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet action, pagination.",
+      "html": "<button class=\"ds-btn-ghost\">Next</button>",
+      "css": ".ds-btn-ghost { height: 34px; padding: 0 14px; border-radius: 6px; font-family: Archivo, system-ui, sans-serif; font-size: 13.5px; font-weight: 620; cursor: pointer; border: 1px solid transparent; background: transparent; color: #48526a; transition: background .15s; } .ds-btn-ghost:hover { background: #eceee9; } .ds-btn-ghost:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Loco-blue sidebar; active item is a board-yellow slab with dark ink.",
+      "html": "<nav class=\"ds-side\"><h6>Operate</h6><a class=\"ds-side-a on\" href=\"#\">Overview</a><a class=\"ds-side-a\" href=\"#\">Tomorrow's schedule</a><a class=\"ds-side-a\" href=\"#\">Flex requests<span class=\"ds-badge\">1</span></a></nav>",
+      "css": ".ds-side { background: #14213d; padding: 6px 10px 10px; width: 248px; font-family: Archivo, system-ui, sans-serif; } .ds-side h6 { margin: 16px 10px 6px; font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: #8592ae; } .ds-side-a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #c7cfe0; text-decoration: none; font-weight: 500; font-size: 13.5px; transition: background .15s, color .15s; } .ds-side-a:hover { background: #1c2c4f; color: #fff; } .ds-side-a.on { background: #f2c200; color: #14213d; font-weight: 680; } .ds-side-a:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; } .ds-badge { margin-left: auto; min-width: 20px; height: 19px; padding: 0 6px; border-radius: 10px; background: #c4400b; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }"
+    },
+    {
+      "name": "Provenance Tags",
+      "kind": "chip",
+      "refersTo": "prov-real",
+      "description": "The proof beside every number; focus or hover reveals the source.",
+      "html": "<span class=\"ds-prov ds-real\" tabindex=\"0\">Real</span> <span class=\"ds-prov ds-derived\" tabindex=\"0\">Derived</span> <span class=\"ds-prov ds-verified\" tabindex=\"0\">Verified</span> <span class=\"ds-prov ds-sim\" tabindex=\"0\">Simulated</span> <span class=\"ds-prov ds-assumed\" tabindex=\"0\">Assumption</span>",
+      "css": ".ds-prov { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 3px; font-family: Archivo, system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; cursor: help; } .ds-real { background: #14213d; color: #f2c200; } .ds-derived { background: #d7ebf0; color: #085066; } .ds-verified { background: #e2f1e7; color: #276a43; } .ds-sim { background: #eceef2; color: #48526a; } .ds-assumed { background: #fdf0dc; color: #9a4507; } .ds-prov:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Capsule status labels.",
+      "html": "<span class=\"ds-pill ds-ok\">Paid</span> <span class=\"ds-pill ds-warn\">Crop-Shift Track</span> <span class=\"ds-pill ds-bad\">Rejected</span> <span class=\"ds-pill ds-water\">Member</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; font-family: Archivo, system-ui, sans-serif; font-size: 12px; font-weight: 620; } .ds-ok { background: #e2f1e7; color: #276a43; } .ds-warn { background: #fdf0dc; color: #9a4507; } .ds-bad { background: #fbe4e1; color: #b42318; } .ds-water { background: #d7ebf0; color: #085066; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Table search; border turns ink on focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3\"/></svg><input placeholder=\"Search…\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; border: 1px solid #dfe2dc; border-radius: 6px; color: #6b7387; min-width: 240px; background: #fff; } .ds-search:hover { border-color: #c5cad3; } .ds-search:focus-within { border-color: #14213d; } .ds-search input { border: 0; outline: 0; font-family: Archivo, system-ui, sans-serif; font-size: 13.5px; width: 100%; color: #14213d; background: none; }"
+    },
+    {
+      "name": "KPI Strip",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One bordered surface split by hairlines; condensed figures with provenance.",
+      "html": "<div class=\"ds-kpis\"><div class=\"ds-kpi\"><div class=\"l\">Groundwater kept, per year</div><div class=\"v\">1.52 lakh<small>m³</small></div><span class=\"t\">Derived</span></div><div class=\"ds-kpi\"><div class=\"l\">Peak relief, 07–10</div><div class=\"v\">52<small>kW</small></div><span class=\"t\">Verified</span></div></div>",
+      "css": ".ds-kpis { display: grid; grid-template-columns: repeat(2, 1fr); background: #fff; border: 1px solid #dfe2dc; border-radius: 8px; font-family: Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #14213d; } .ds-kpi { padding: 14px 18px 13px; border-left: 1px solid #eceee9; } .ds-kpi:first-child { border-left: 0; } .ds-kpi .l { font-size: 12px; color: #6b7387; font-weight: 550; } .ds-kpi .v { font-size: 27px; font-weight: 700; font-stretch: 78%; letter-spacing: -.01em; margin: 3px 0 5px; line-height: 1.1; } .ds-kpi .v small { font-size: 14px; font-weight: 600; color: #6b7387; margin-left: 2px; } .ds-kpi .t { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; background: #d7ebf0; color: #085066; }"
+    },
+    {
+      "name": "Timetable Rows",
+      "kind": "custom",
+      "refersTo": "timetable-row-changed",
+      "description": "Signature: villages on the 24-hour armature; peak hatch 07-10, solar band 10-15, teal runs, changed row lit yellow until acknowledged.",
+      "html": "<div class=\"ds-tt\"><div class=\"ds-tt-row ds-head\"><span class=\"n\">Village</span><span class=\"c\">06</span><span class=\"c pk\">07</span><span class=\"c pk\">08</span><span class=\"c pk\">09</span><span class=\"c so\">10</span><span class=\"c so\">11</span><span class=\"c so\">12</span><span class=\"c\">13</span><span class=\"r\">Water left</span></div><div class=\"ds-tt-row changed\"><span class=\"n\"><b>Bhojpura</b><button class=\"ack\" aria-label=\"Acknowledge\">✓</button></span><span class=\"c\"></span><span class=\"c pk\"></span><span class=\"c pk\"></span><span class=\"c pk\"></span><span class=\"c so\"><i></i></span><span class=\"c so\"><i></i></span><span class=\"c so\"><i style=\"opacity:.6\"></i></span><span class=\"c\"></span><span class=\"r\">1,337 m³</span></div><div class=\"ds-tt-row\"><span class=\"n\"><b>Ratanpura</b></span><span class=\"c\"></span><span class=\"c pk\"></span><span class=\"c pk\"></span><span class=\"c pk\"></span><span class=\"c so\"><i></i></span><span class=\"c so\"><i></i></span><span class=\"c so\"></span><span class=\"c\"></span><span class=\"r\">2,677 m³</span></div></div>",
+      "css": ".ds-tt { font-family: Archivo, system-ui, sans-serif; font-size: 13px; color: #14213d; font-variant-numeric: tabular-nums; background: #fff; } .ds-tt-row { display: grid; grid-template-columns: 140px repeat(8, minmax(22px, 1fr)) 96px; min-height: 30px; border-bottom: 1px solid #eceee9; transition: background .25s; } .ds-head { min-height: 26px; border-bottom: 1.5px solid #14213d; } .ds-head span { font-size: 11px; font-weight: 700; font-stretch: 70%; color: #48526a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; } .ds-head .n, .ds-head .r { text-transform: uppercase; letter-spacing: .05em; font-stretch: 85%; } .ds-head .c.pk { color: #c4400b; } .ds-head .c.so { color: #8a6a00; } .ds-head .c.pk, .ds-head .c.so { background: none; } .n { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 14px; white-space: nowrap; } .n b { font-weight: 650; } .r { display: flex; align-items: center; justify-content: flex-end; padding: 0 14px 0 8px; font-weight: 600; font-stretch: 85%; font-size: 12.5px; } .ds-head .n { justify-content: flex-start; } .ds-head .r { justify-content: flex-end; } .c { position: relative; border-left: 1px solid #eceee9; } .c.pk { background: repeating-linear-gradient(135deg, #fde6db 0 3px, #fff6f1 3px 7px); } .c.so { background: #fff3c4; } .c i { position: absolute; left: 0; right: 0; top: 7px; bottom: 7px; background: #0b6e8a; } .ds-tt-row.changed { background: #fffbe8; } .ds-tt-row.changed .n b { background: #f2c200; padding: 0 4px; border-radius: 2px; } .ack { width: 17px; height: 17px; padding: 0; display: grid; place-items: center; font-size: 11px; color: #7a5b00; background: transparent; border: 1px solid #e0c35c; border-radius: 3px; cursor: pointer; } .ack:hover { background: #f2c200; color: #14213d; border-color: #f2c200; } .ack:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; box-shadow: 0 0 0 4px #14213d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Timetable at a Glance",
+    "overview": "The console is an Indian Railways timetable and station nameboard. Villages are rows, the 24 hours are columns, member pump runs are scheduled services. A deep loco-blue sidebar and ink carry the structure; station-board yellow, always with dark text, marks only what is current or what changed. The winter-morning peak is a vermilion hatch, the spare-solar window a pale yellow band, and every scheduled run is water teal.\n\nDensity is operational: 14px body, hairline rules, white work surfaces on a cool off-white ground, no decorative cards. Numbers are tabular everywhere and set in condensed Archivo when they are figures; every headline number carries a provenance tag (Real, Derived, Simulated, Verified, Assumption) whose tooltip names its source.",
+    "keyCharacteristics": [
+      "One shared 24-hour column armature across the timetable, the feeder load chart and every hour widget.",
+      "Yellow means \"current or changed\", never decoration.",
+      "Width axis does the hierarchy: condensed for figures and hour numerals, normal width for UI text.",
+      "Flat surfaces divided by hairlines; elevation only on overlays.",
+      "Provenance tag beside every figure."
+    ],
+    "rules": [
+      { "name": "The Board Yellow Rule", "body": "Yellow marks the current selection or something that changed and still needs a look. It always carries dark ink, and a changed timetable row stays lit until the operator acknowledges it.", "section": "colors" },
+      { "name": "The Teal Is Water Rule", "body": "Water teal is reserved for scheduled member pumping and the Neer-Urja result series. Comparison series are slate greys, never a second hue.", "section": "colors" },
+      { "name": "The Width Axis Rule", "body": "Hierarchy for numbers comes from width and weight, not size jumps: figures run at 78–85% width, hour numerals at 70%, text at 100%.", "section": "typography" },
+      { "name": "The Floating-Only Rule", "body": "Cards, strips and tables never cast shadows; only tooltips, drawers, modals, toasts and the selected segment do, all tinted loco blue.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** put every hour-based view on the shared armature (`--cols-full` / `--cols-compact`) so its hours line up with the timetable.",
+      "**Do** mark the peak as the vermilion hatch at 07–10 and spare solar as the pale band at 10–15, in tables, charts and mini timetables alike.",
+      "**Do** pair every headline number with a provenance tag (Real, Derived, Simulated, Verified, Assumption).",
+      "**Do** set figures in condensed Archivo (78–85% width) with tabular numerals.",
+      "**Do** keep changed rows lit in `board-wash` with a yellow name chip until acknowledged.",
+      "**Do** use one primary (loco blue) button per page head."
+    ],
+    "donts": [
+      "**Don't** use board yellow for decoration or with light text.",
+      "**Don't** color comparison series in a second hue; slate greys only, Neer-Urja is teal.",
+      "**Don't** break the KPI strip into separate shadowed cards.",
+      "**Don't** put shadows on cards, tables or strips.",
+      "**Don't** hard-code chart colors that drift from the tokens; use `peak`, `ok` and `water` values."
+    ]
+  }
+}

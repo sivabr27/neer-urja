@@ -1,18 +1,28 @@
 import React, { useState } from 'react';
 import { MV, R, mvRun, num, inr, pct } from '../lib/model.js';
-import { Card, PageHead, Field, Prov, Pill } from '../components/ui.jsx';
+import { Card, PageHead, Field, Prov, Pill, Segmented } from '../components/ui.jsx';
+import { useApp } from '../App.jsx';
 import { LineChart, Scatter, Bars, Legend } from '../components/charts.jsx';
 
 export default function Verification() {
-  const [c, setC] = useState(0.9), [inf, setInf] = useState(0.15), [seed, setSeed] = useState(7);
-  const m = mvRun({ compliance: c, inflators: inf, seed }), M = R.mv;
+  const { acks, setAcks } = useApp();
+  const [c, setC] = useState(0.9), [inf, setInf] = useState(0.15), [seed, setSeed] = useState(7), [lm, setLm] = useState('weather');
+  const m = mvRun({ compliance: c, inflators: inf, seed, logModel: lm }), M = R.mv, H = M.hostile;
+  const pickLm = v => { setLm(v); if (v === 'turns' && !acks.hostile) setAcks({ ...acks, hostile: true }); };
   const ex = R.mvExample.farm.pump, bl = m.baselines[ex], a = m.accuracy, g = m.gaming, pw = m.weeks.pilot;
   const pass = (v, lim) => Math.abs(v) <= lim;
   const effs = Object.keys(M.power[0].power);
   return (
     <>
-      <PageHead title="Verification" sub="Before anyone is paid: learn each pump's normal use against real weather, compare, correct with a control feeder, and test for gaming. Weather is real (NASA POWER, Dudu); meter logs are simulated." />
-      <Card title="Scenario" sub="Change farmer behaviour and watch accuracy and payments respond">
+      <PageHead title="Verification" sub="How we prove a saving before anyone is paid: learn each pump's normal use against real weather, compare, correct with a control feeder, and test for gaming."
+        src="Weather is real (NASA POWER, Dudu). Meter logs are simulated, so passing here shows the method works, not that real pumps will fit as well." />
+      <Card title="Try it" sub="Change how farmers behave and watch accuracy and payments respond">
+        <div className="hostile" data-tour="hostile">
+          <Field label="How farmers irrigate"><Segmented value={lm} onChange={pickLm} options={[['weather', 'Follow the weather'], ['turns', 'Fixed turns every 10–14 days']]} /></Field>
+          <p className={'hostile-n' + (lm === 'turns' ? ' on' : '')}>{lm === 'turns'
+            ? <>Hostile case. The weather baseline cannot see fixed turns: season error {pct(H.seasonPumpCvRmse, 1)} against the 15% limit, and the lower-bound payment falls to {pct(H.captureRate)} of the true value (20 runs). Such pumps show up in the shadow season and are settled on season totals against the control feeder instead.</>
+            : <>Pumping follows each week's crop need. Season error {pct(M.accuracy.seasonPumpCvRmse[1], 1)}, and farmers are paid {pct(M.settlement.captureRate[1])} of the true value (median of 50 runs). Switch to fixed turns to see where this breaks.</>}</p>
+        </div>
         <div className="row3">
           <Field label={`Weeks farmers follow the schedule: ${pct(c)}`}><input type="range" min="0.6" max="1" step="0.05" value={c} onChange={e => setC(+e.target.value)} /></Field>
           <Field label={`Members who inflate their trial-season pumping: ${pct(inf)}`}><input type="range" min="0" max="0.5" step="0.05" value={inf} onChange={e => setInf(+e.target.value)} /></Field>
@@ -20,7 +30,7 @@ export default function Verification() {
         </div>
       </Card>
       <div className="grid-2">
-        <Card title="1 · Each pump's normal use" sub={`Pump #${ex} (${R.mvExample.farm.village}), trial season Dec 2023–Mar 2024: kWh = ${bl.a.toFixed(1)} + ${bl.b.toFixed(2)} × crop need`}>
+        <Card title="1 · Each pump's normal use" sub={`Pump #${ex} (${R.mvExample.farm.village}), trial season Dec 2023–Mar 2024: kWh = ${bl.a.toFixed(1)} ${bl.b >= 0 ? '+' : '−'} ${Math.abs(bl.b).toFixed(2)} × crop need`}>
           <Scatter points={m.weeks.shadow.map((w, k) => ({ x: w.need, y: m.logs.Tshadow[ex][k].kwh, label: `${w.start}: ${m.logs.Tshadow[ex][k].kwh.toFixed(1)} kWh`, color: m.logs.Tshadow[ex][k].gap ? '#c8ced9' : '#0b6e8a' }))} fit={{ a: bl.a, b: bl.b }} xlabel="Weekly crop water need from real weather (mm)" ylabel="kWh per week" />
         </Card>
         <Card title="2 · What it would have used" sub="Baseline from step 1 on 2024-25's real weather, corrected by the control feeder">
@@ -28,9 +38,9 @@ export default function Verification() {
           <Legend items={[['#9aa3b5', 'Baseline', 'dash'], ['#0b6e8a', 'Metered'], ['#c2410c', 'Week overridden (no water payment)']]} />
         </Card>
       </div>
-      <div className="grid-2 top">
+      <div className="grid-2 align-top">
         <Card title="3 · Is the baseline accurate?" sub="Checked on the control feeder, where nobody changed anything" pad={false}>
-          <table className="tbl"><thead><tr><th>Check</th><th className="num">This run</th><th className="num">50 runs</th><th>Benchmark</th><th /></tr></thead><tbody>
+          <table className="tbl"><thead><tr><th>Check</th><th className="num">This run</th><th className="num">{lm === 'turns' ? 'Weather case, 50 runs' : '50 runs'}</th><th>Benchmark</th><th /></tr></thead><tbody>
             <tr><td>Season error per pump, CV(RMSE)</td><td className="num">{pct(a.seasonPump.cvrmse, 1)}</td><td className="num">{pct(M.accuracy.seasonPumpCvRmse[1], 1)}</td><td>≤ 15% (ASHRAE G14)</td><td>{a.seasonPump.cvrmse <= 0.15 ? <Pill tone="ok">pass</Pill> : <Pill tone="bad">fail</Pill>}</td></tr>
             <tr><td>Season bias per pump, NMBE</td><td className="num">{pct(a.seasonPump.nmbe, 1)}</td><td className="num">{pct(M.accuracy.seasonNmbe[1], 1)}</td><td>± 5% (ASHRAE G14)</td><td>{pass(a.seasonPump.nmbe, 0.05) ? <Pill tone="ok">pass</Pill> : <Pill tone="bad">fail</Pill>}</td></tr>
             <tr><td>Weekly error per pump</td><td className="num">{pct(a.weeklyPump.cvrmse, 1)}</td><td className="num">{pct(M.accuracy.weeklyPumpCvRmse[1], 1)}</td><td>≤ 30% (hourly scale)</td><td><Pill tone="muted">info</Pill></td></tr>
@@ -41,7 +51,8 @@ export default function Verification() {
         </Card>
         <Card title="4 · Can it be gamed?" sub="Windfall test on the control feeder: the lowest users 'volunteer'">
           <Bars items={[{ label: 'Village-average baseline', value: g.windfallNaive, color: '#c2410c' }, { label: 'Own metered baseline', value: g.windfallOurs, color: '#2f7d4f' }]} format={inr} />
-          <p className="small">Paid to farmers who changed nothing. Baseline inflation: {g.inflators} members pumped extra in the trial season; the peer screen flagged {g.caught} of them and {g.falseFlags} of {g.honest} honest farmers (over 50 seasons: {pct(M.gaming.catchRate)} caught, {pct(M.gaming.falseFlagRate, 1)} false flags).</p>
+          <p className="small">Paid to farmers who changed nothing. Baseline inflation: {g.inflators} members pumped extra in the trial season; the peer screen flagged {g.caught} of them and {g.falseFlags} of {g.honest} honest farmers.</p>
+          <p className="small">Rule: a pump above {M.rules.flagRatio}× its village median is flagged and its baseline capped at {M.rules.capRatio}× until a re-test. Over 50 seasons inflators are paid {M.gaming.inflatorPaidVsTrue[1]}× their true saving and honest farmers {M.gaming.honestPaidVsTrue[1]}×, so cheating pays less than honesty ({pct(M.gaming.catchRate)} caught, {pct(M.gaming.falseFlagRate, 1)} false flags).</p>
         </Card>
       </div>
       <Card title="5 · How big must the paid pilot be?" sub="Chance of statistically proving a saving, feeders as the unit of analysis">

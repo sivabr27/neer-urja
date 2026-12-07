@@ -23,7 +23,7 @@ const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => Array.fr
     <h2>In the village: the Jal Sathi's app and the farmer's phone</h2>
     <p class="lead">Two thirds of these farmers use feature phones, and speech recognition mishears 16–35% of words on field audio. So the farmer gets <b>one voice call and one keypress</b>; a trained village operator (Jal Sathi, one per ~100 pumps) does enrolment, consent and the flow test on an offline-first app.</p>
     <div class="phones">
-      <div class="phone-col"><h4 class="phone-cap">Jal Sathi's smartphone <span class="small">Android · works offline</span></h4>
+      <div class="phone-col"><h4 class="phone-cap">Jal Sathi app <span class="small">preview · planned Android app, works offline</span></h4>
       <div class="sp"><div class="sp-screen">
         <div class="sp-status"><span>18:42</span><span class="sp-cam"></span><span class="sp-sig">${SIG(3)} 2G ${BAT}</span></div>
         <div class="sp-appbar"><span class="sp-title">${DROP} Neer-Urja · Jal Sathi</span><small id="net">${DOT} offline</small></div>

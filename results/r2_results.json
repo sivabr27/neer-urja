@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "engine": "neer-urja-core 3.0",
- "runtimeSeconds": 56.3,
+ "runtimeSeconds": 38.5,
  "block": {
   "name": "JAIPUR DUDU",
   "category": "OE",
@@ -115,33 +115,33 @@
    ],
    "partN": [
     28,
-    63,
-    90
+    64,
+    88
    ],
    "netVsToday": [
     -18030,
-    48147,
-    105057
+    48282,
+    104075
    ],
    "netVsTier0": [
     86560,
-    148607,
-    215861
+    148742,
+    214879
    ],
    "m3PerHa": [
-    1154,
-    1524,
+    1196,
+    1519,
     1805
    ],
    "farmerNetPer": [
-    3165,
-    6271,
-    10343
+    4123,
+    7495,
+    9985
    ],
    "discomNet": [
     47075,
-    194118,
-    514850
+    185119,
+    402783
    ],
    "firmMW": [
     0,
@@ -149,14 +149,14 @@
     0.105
    ],
    "publicCost": [
-    315211,
-    716267,
-    975209
+    314617,
+    717520,
+    963100
    ],
    "publicPerM3": [
-    3.64,
-    4.48,
-    5.46
+    3.69,
+    4.44,
+    5.39
    ],
    "co2": [
     133,
@@ -164,8 +164,8 @@
     165
    ],
    "kwhPerHa": [
-    106,
-    165,
+    113,
+    163,
     313
    ]
   },
@@ -173,7 +173,7 @@
    {
     "seed": 1,
     "feasible": true,
-    "feasibleCount": 51,
+    "feasibleCount": 54,
     "prices": [
      4,
      2.5
@@ -181,11 +181,11 @@
     "rechargeScale": 0.9637,
     "active": 3,
     "partN": 56,
-    "netVsToday": 20286.99410669471,
+    "netVsToday": 20286.99410669492,
     "netVsTier0": 123438.13097460686,
     "m3PerHa": 1320.9079356879906,
-    "farmerNetPer": 9660.843024827574,
-    "discomNet": 138257.9255750192,
+    "farmerNetPer": 9660.843024827573,
+    "discomNet": 138257.92557501927,
     "firmMW": 0.06509965188625814,
     "publicCost": 658415.3753628653,
     "publicPerM3": 5.333970712002368,
@@ -195,46 +195,46 @@
    {
     "seed": 2,
     "feasible": true,
-    "feasibleCount": 49,
+    "feasibleCount": 56,
     "prices": [
-     1.5,
-     2.5
+     1,
+     3
     ],
     "rechargeScale": 0.8987,
     "active": 4,
     "partN": 60,
-    "netVsToday": 36308.73879626735,
+    "netVsToday": 36308.738796267564,
     "netVsTier0": 140520.27305824868,
     "m3PerHa": 1277.720522509068,
-    "farmerNetPer": 7649.418119411345,
-    "discomNet": 431880.5212897873,
-    "firmMW": 0.10203941444089311,
-    "publicCost": 710766.2838869377,
-    "publicPerM3": 5.058104915525674,
+    "farmerNetPer": 8198.57139689035,
+    "discomNet": 398842.62968210864,
+    "firmMW": 0.10203941444089314,
+    "publicCost": 710677.588927999,
+    "publicPerM3": 5.057473725754916,
     "co2": 150.89829356469727,
-    "kwhPerHa": 85.04606193303445
+    "kwhPerHa": 85.04606193303461
    },
    {
     "seed": 3,
     "feasible": true,
-    "feasibleCount": 58,
+    "feasibleCount": 67,
     "prices": [
      0.5,
-     3
+     4
     ],
     "rechargeScale": 0.9251,
     "active": 4,
     "partN": 64,
-    "netVsToday": 20894.403997378125,
-    "netVsTier0": 127641.91397389125,
-    "m3PerHa": 1301.053401471155,
-    "farmerNetPer": 6189.766011783567,
-    "discomNet": 660546.2527535467,
+    "netVsToday": 20894.403997378387,
+    "netVsTier0": 127641.91397389145,
+    "m3PerHa": 1301.0534014711552,
+    "farmerNetPer": 8332.755756218034,
+    "discomNet": 502416.0726033943,
     "firmMW": 0.13355401321253393,
-    "publicCost": 735498.4603790895,
-    "publicPerM3": 5.762201752392505,
+    "publicCost": 714519.623872743,
+    "publicPerM3": 5.597844795863016,
     "co2": 161.80040537677593,
-    "kwhPerHa": 145.31515176816302
+    "kwhPerHa": 145.31515176816305
    },
    {
     "seed": 4,
@@ -249,19 +249,19 @@
     "partN": 24,
     "netVsToday": -9947.035766599494,
     "netVsTier0": 93171.71712311196,
-    "m3PerHa": 2321.3780546641606,
-    "farmerNetPer": 1345.8895130789626,
-    "discomNet": 6604.082448378564,
+    "m3PerHa": 2321.378054664161,
+    "farmerNetPer": 1345.889513078963,
+    "discomNet": 4622.85771386502,
     "firmMW": 0,
-    "publicCost": 282281.56520133914,
-    "publicPerM3": 3.0296915621759752,
+    "publicCost": 280300.3404668256,
+    "publicPerM3": 3.0084273331192577,
     "co2": 133.5548723774808,
-    "kwhPerHa": 357.24072691595825
+    "kwhPerHa": 357.2407269159583
    },
    {
     "seed": 5,
     "feasible": true,
-    "feasibleCount": 14,
+    "feasibleCount": 16,
     "prices": [
      4,
      1
@@ -269,10 +269,10 @@
     "rechargeScale": 0.9425,
     "active": 2,
     "partN": 29,
-    "netVsToday": -33247.292720890415,
+    "netVsToday": -33247.29272089068,
     "netVsTier0": 71132.47445983348,
-    "m3PerHa": 1597.9711134921288,
-    "farmerNetPer": 5107.470646981379,
+    "m3PerHa": 1597.9711134921295,
+    "farmerNetPer": 5107.47064698138,
     "discomNet": 27341.504620508786,
     "firmMW": 0,
     "publicCost": 329324.2488321816,
@@ -283,7 +283,7 @@
    {
     "seed": 6,
     "feasible": true,
-    "feasibleCount": 22,
+    "feasibleCount": 23,
     "prices": [
      1,
      2
@@ -291,43 +291,43 @@
     "rechargeScale": 0.9635,
     "active": 4,
     "partN": 67,
-    "netVsToday": 68455.22175125254,
-    "netVsTier0": 176542.45736582397,
-    "m3PerHa": 1451.21523261363,
-    "farmerNetPer": 5229.4091188217135,
-    "discomNet": 101575.55296709144,
+    "netVsToday": 68455.22175125267,
+    "netVsTier0": 176542.45736582382,
+    "m3PerHa": 1451.2152326136302,
+    "farmerNetPer": 5229.409118821713,
+    "discomNet": 100327.24521926895,
     "firmMW": 0,
-    "publicCost": 721768.6307298802,
-    "publicPerM3": 4.088357222955502,
-    "co2": 120.37889582110228,
-    "kwhPerHa": 114.00698671908822
+    "publicCost": 720520.3229820577,
+    "publicPerM3": 4.081286358720078,
+    "co2": 120.37889582110247,
+    "kwhPerHa": 114.00698671908832
    },
    {
     "seed": 7,
     "feasible": true,
-    "feasibleCount": 41,
+    "feasibleCount": 44,
     "prices": [
      1,
-     2
+     2.5
     ],
     "rechargeScale": 0.9404,
     "active": 5,
     "partN": 77,
-    "netVsToday": 117619.3130290522,
+    "netVsToday": 117619.3130290524,
     "netVsTier0": 225988.64180487124,
     "m3PerHa": 1656.3967130148087,
-    "farmerNetPer": 5963.607271131304,
-    "discomNet": 323121.173862603,
+    "farmerNetPer": 7501.866142580204,
+    "discomNet": 273374.6409334159,
     "firmMW": 0.06821286287642238,
-    "publicCost": 839852.7353067504,
-    "publicPerM3": 3.716349320033159,
-    "co2": 142.28181428333286,
-    "kwhPerHa": 167.82013313572824
+    "publicCost": 908552.1354791287,
+    "publicPerM3": 4.020344244838701,
+    "co2": 142.2818142833329,
+    "kwhPerHa": 167.8201331357283
    },
    {
     "seed": 8,
     "feasible": true,
-    "feasibleCount": 51,
+    "feasibleCount": 56,
     "prices": [
      4,
      2.5
@@ -335,16 +335,16 @@
     "rechargeScale": 0.9327,
     "active": 6,
     "partN": 92,
-    "netVsToday": 83314.4859682144,
+    "netVsToday": 83314.48596821447,
     "netVsTier0": 201407.7214780317,
-    "m3PerHa": 1246.2135090061468,
+    "m3PerHa": 1246.213509006147,
     "farmerNetPer": 9696.911648389936,
     "discomNet": 162472.17759466148,
     "firmMW": 0.11100401183050966,
     "publicCost": 987152.1677283044,
     "publicPerM3": 4.901262774257525,
-    "co2": 160.49601711882372,
-    "kwhPerHa": 144.34539509749825
+    "co2": 160.49601711882374,
+    "kwhPerHa": 144.3453950974983
    },
    {
     "seed": 9,
@@ -360,35 +360,35 @@
     "netVsToday": 90792.1874413553,
     "netVsTier0": 182366.7089400236,
     "m3PerHa": 1908.2153818818385,
-    "farmerNetPer": 950.9928996226813,
-    "discomNet": 115818.3063578495,
+    "farmerNetPer": 950.9928996226815,
+    "discomNet": 81072.81445049465,
     "firmMW": 0,
-    "publicCost": 421390.2684175163,
-    "publicPerM3": 2.310675401594829,
-    "co2": 144.4005447502508,
-    "kwhPerHa": 332.9894870258156
+    "publicCost": 386644.77651016146,
+    "publicPerM3": 2.120149992054309,
+    "co2": 144.40054475025102,
+    "kwhPerHa": 332.98948702581566
    },
    {
     "seed": 10,
     "feasible": true,
-    "feasibleCount": 53,
+    "feasibleCount": 56,
     "prices": [
      0,
-     2.5
+     3.5
     ],
     "rechargeScale": 0.907,
     "active": 5,
-    "partN": 69,
-    "netVsToday": 79978.00746915194,
-    "netVsTier0": 174761.05227837546,
-    "m3PerHa": 1526.232197375297,
-    "farmerNetPer": 5613.630135684801,
-    "discomNet": 545274.3127090485,
-    "firmMW": 0.0934720837253518,
-    "publicCost": 806350.7632277415,
-    "publicPerM3": 4.614018699906383,
-    "co2": 160.41830569626984,
-    "kwhPerHa": 232.25720438240435
+    "partN": 70,
+    "netVsToday": 80120.99543373994,
+    "netVsTier0": 174904.04024296298,
+    "m3PerHa": 1516.7239013821813,
+    "farmerNetPer": 8155.405278444286,
+    "discomNet": 386182.7476121085,
+    "firmMW": 0.09510955858899951,
+    "publicCost": 828477.9578208532,
+    "publicPerM3": 4.736757119332387,
+    "co2": 160.67640840918656,
+    "kwhPerHa": 229.98400157984747
    },
    {
     "seed": 11,
@@ -403,41 +403,41 @@
     "partN": 25,
     "netVsToday": -55379.35074093062,
     "netVsTier0": 53447.264479275545,
-    "m3PerHa": 1040.9846493279642,
+    "m3PerHa": 1040.9846493279645,
     "farmerNetPer": 1825.691348070397,
-    "discomNet": 213158.7238712384,
+    "discomNet": 195160.70530109905,
     "firmMW": 0.036843075767755105,
-    "publicCost": 236557.1839434092,
-    "publicPerM3": 4.425992354297861,
+    "publicCost": 218559.16537326953,
+    "publicPerM3": 4.089248860585128,
     "co2": 128.8221134471379,
-    "kwhPerHa": 165.9785425689316
+    "kwhPerHa": 165.9785425689317
    },
    {
     "seed": 12,
     "feasible": true,
-    "feasibleCount": 41,
+    "feasibleCount": 48,
     "prices": [
      0,
-     2
+     3
     ],
     "rechargeScale": 0.9293,
     "active": 4,
-    "partN": 60,
-    "netVsToday": 45153.59912781652,
-    "netVsTier0": 151849.0576942022,
-    "m3PerHa": 1683.1174095235133,
-    "farmerNetPer": 4447.952653922776,
-    "discomNet": 268583.87392443174,
-    "firmMW": 0.0515886819387952,
-    "publicCost": 640938.365794192,
-    "publicPerM3": 4.220891295123683,
-    "co2": 133.57091038477216,
-    "kwhPerHa": 295.60984681345525
+    "partN": 63,
+    "netVsToday": 46577.31683152704,
+    "netVsTier0": 153272.77539791272,
+    "m3PerHa": 1636.4860049038225,
+    "farmerNetPer": 6764.409218558106,
+    "discomNet": 196087.30923251825,
+    "firmMW": 0.053930244592884445,
+    "publicCost": 728470.15797955,
+    "publicPerM3": 4.752769407928855,
+    "co2": 133.90807831038265,
+    "kwhPerHa": 281.8396205336537
    },
    {
     "seed": 13,
     "feasible": true,
-    "feasibleCount": 43,
+    "feasibleCount": 47,
     "prices": [
      4,
      2
@@ -446,86 +446,86 @@
     "active": 4,
     "partN": 67,
     "netVsToday": 72849.65453730332,
-    "netVsTier0": 198072.56191279078,
+    "netVsTier0": 198072.56191279105,
     "m3PerHa": 1714.2041701688875,
     "farmerNetPer": 10997.01545945681,
-    "discomNet": 241320.12878865487,
-    "firmMW": 0.10238105066766393,
+    "discomNet": 241320.12878865475,
+    "firmMW": 0.10238105066766394,
     "publicCost": 764806.0356562572,
-    "publicPerM3": 3.861241699862463,
-    "co2": 155.73643303472946,
+    "publicPerM3": 3.8612416998624575,
+    "co2": 155.7364330347295,
     "kwhPerHa": 136.47814129343695
    },
    {
     "seed": 14,
     "feasible": true,
-    "feasibleCount": 30,
-    "prices": [
-     0,
-     2
-    ],
-    "rechargeScale": 0.9012,
-    "active": 4,
-    "partN": 55,
-    "netVsToday": 46882.98755180925,
-    "netVsTier0": 148417.845602652,
-    "m3PerHa": 1657.0619728785846,
-    "farmerNetPer": 4528.777661425721,
-    "discomNet": 318745.37872060685,
-    "firmMW": 0,
-    "publicCost": 615195.8931574777,
-    "publicPerM3": 4.145026433037545,
-    "co2": 150.91489947195532,
-    "kwhPerHa": 179.8238817435177
-   },
-   {
-    "seed": 15,
-    "feasible": true,
-    "feasibleCount": 56,
+    "feasibleCount": 32,
     "prices": [
      0,
      2.5
     ],
+    "rechargeScale": 0.9012,
+    "active": 4,
+    "partN": 56,
+    "netVsToday": 47153.03407760278,
+    "netVsTier0": 148687.8921284455,
+    "m3PerHa": 1609.9354033412617,
+    "farmerNetPer": 5833.831936914574,
+    "discomNet": 227125.22525921912,
+    "firmMW": 0,
+    "publicCost": 599564.5242903521,
+    "publicPerM3": 4.032369520528359,
+    "co2": 151.1922350985772,
+    "kwhPerHa": 171.0860088707691
+   },
+   {
+    "seed": 15,
+    "feasible": true,
+    "feasibleCount": 62,
+    "prices": [
+     0,
+     3.5
+    ],
     "rechargeScale": 0.983,
     "active": 5,
-    "partN": 75,
-    "netVsToday": 99672.48064712845,
-    "netVsTier0": 211520.23782012772,
-    "m3PerHa": 1684.887074943625,
-    "farmerNetPer": 6053.611317624751,
-    "discomNet": 726454.3243876708,
-    "firmMW": 0.1331252183549283,
-    "publicCost": 893856.0390939125,
-    "publicPerM3": 4.225865327619519,
-    "co2": 158.0124204090314,
-    "kwhPerHa": 166.29058521084767
+    "partN": 76,
+    "netVsToday": 98269.92473581452,
+    "netVsTier0": 210117.6819088137,
+    "m3PerHa": 1646.4000365386803,
+    "farmerNetPer": 8794.582456610075,
+    "discomNet": 511938.1906190349,
+    "firmMW": 0.13312521835492833,
+    "publicCost": 892917.5715785739,
+    "publicPerM3": 4.24960699864412,
+    "co2": 158.0975386501297,
+    "kwhPerHa": 157.54626847192694
    },
    {
     "seed": 16,
     "feasible": true,
-    "feasibleCount": 59,
+    "feasibleCount": 62,
     "prices": [
-     4,
+     0.5,
      3
     ],
     "rechargeScale": 0.9249,
     "active": 5,
-    "partN": 91,
-    "netVsToday": 91254.86305726417,
-    "netVsTier0": 195976.17030368955,
-    "m3PerHa": 1185.3543482664838,
-    "farmerNetPer": 10724.664051091162,
-    "discomNet": 128836.23453273118,
-    "firmMW": 0.09595992475506537,
-    "publicCost": 1066014.6465189755,
-    "publicPerM3": 5.439511573611489,
-    "co2": 151.56140371352657,
-    "kwhPerHa": 92.2219350621547
+    "partN": 88,
+    "netVsToday": 96471.44802754551,
+    "netVsTier0": 201192.75527397066,
+    "m3PerHa": 1308.1054196067626,
+    "farmerNetPer": 7080.174545667457,
+    "discomNet": 355803.19615274714,
+    "firmMW": 0.09265310552870926,
+    "publicCost": 952791.5175124346,
+    "publicPerM3": 4.735714843285424,
+    "co2": 150.83745274146696,
+    "kwhPerHa": 115.38763429149894
    },
    {
     "seed": 17,
     "feasible": true,
-    "feasibleCount": 19,
+    "feasibleCount": 23,
     "prices": [
      3.5,
      1
@@ -542,34 +542,34 @@
     "publicCost": 350244.54578262364,
     "publicPerM3": 3.7483312755605236,
     "co2": 144.71954647615058,
-    "kwhPerHa": 222.61705936520033
+    "kwhPerHa": 222.61705936520036
    },
    {
     "seed": 18,
     "feasible": true,
-    "feasibleCount": 34,
+    "feasibleCount": 38,
     "prices": [
      1,
-     2
+     2.5
     ],
     "rechargeScale": 0.9385,
     "active": 5,
     "partN": 89,
     "netVsToday": 164845.1149200528,
-    "netVsTier0": 280140.90705682914,
-    "m3PerHa": 1737.6567888987406,
-    "farmerNetPer": 6352.913250368915,
-    "discomNet": 501811.4943852436,
+    "netVsTier0": 280140.90705682937,
+    "m3PerHa": 1737.656788898741,
+    "farmerNetPer": 7953.137532496792,
+    "discomNet": 411978.6504613871,
     "firmMW": 0.0875038471006081,
-    "publicCost": 970090.2839794825,
-    "publicPerM3": 3.4628655064027862,
-    "co2": 165.8107611625499,
-    "kwhPerHa": 208.30607687368246
+    "publicCost": 1022677.4011650071,
+    "publicPerM3": 3.65058217276903,
+    "co2": 165.81076116254997,
+    "kwhPerHa": 208.3060768736825
    },
    {
     "seed": 19,
     "feasible": true,
-    "feasibleCount": 48,
+    "feasibleCount": 55,
     "prices": [
      4,
      2.5
@@ -579,44 +579,44 @@
     "partN": 66,
     "netVsToday": 49411.04425232282,
     "netVsTier0": 147346.91455310807,
-    "m3PerHa": 1299.4302399236965,
+    "m3PerHa": 1299.430239923697,
     "farmerNetPer": 9862.57528400307,
-    "discomNet": 170026.6506451494,
+    "discomNet": 170026.65064514935,
     "firmMW": 0.06302865165740726,
     "publicCost": 744788.7872053465,
     "publicPerM3": 5.054661575128559,
-    "co2": 170.95327375425418,
+    "co2": 170.95327375425427,
     "kwhPerHa": 154.54556600873846
    },
    {
     "seed": 20,
     "feasible": true,
-    "feasibleCount": 53,
+    "feasibleCount": 56,
     "prices": [
      0,
-     2.5
+     3.5
     ],
     "rechargeScale": 0.905,
     "active": 4,
     "partN": 61,
-    "netVsToday": 49802.067268067694,
+    "netVsToday": 49802.067268067905,
     "netVsTier0": 148795.5300417694,
-    "m3PerHa": 1760.3293305542024,
-    "farmerNetPer": 4930.401660340464,
-    "discomNet": 308642.2346513248,
+    "m3PerHa": 1760.329330554203,
+    "farmerNetPer": 7269.775439230748,
+    "discomNet": 216049.56425592722,
     "firmMW": 0.038203053977999335,
-    "publicCost": 681149.3756505831,
-    "publicPerM3": 4.577754287775802,
+    "publicCost": 731258.505767493,
+    "publicPerM3": 4.914519310910862,
     "co2": 152.89969078618026,
-    "kwhPerHa": 342.59051386472254
+    "kwhPerHa": 342.5905138647226
    },
    {
     "seed": 21,
     "feasible": true,
-    "feasibleCount": 31,
+    "feasibleCount": 34,
     "prices": [
      0,
-     1.5
+     2
     ],
     "rechargeScale": 0.9319,
     "active": 3,
@@ -624,18 +624,18 @@
     "netVsToday": 31739.4975650777,
     "netVsTier0": 129340.4923269615,
     "m3PerHa": 2034.6526359786749,
-    "farmerNetPer": 3738.466344047379,
-    "discomNet": 225335.5218882418,
+    "farmerNetPer": 5267.567528497281,
+    "discomNet": 157734.86532176926,
     "firmMW": 0,
-    "publicCost": 481428.2139718408,
-    "publicPerM3": 3.722177063891424,
+    "publicCost": 479578.9083367141,
+    "publicPerM3": 3.707879100416445,
     "co2": 147.2044418574538,
-    "kwhPerHa": 304.5555703754879
+    "kwhPerHa": 304.555570375488
    },
    {
     "seed": 22,
     "feasible": true,
-    "feasibleCount": 19,
+    "feasibleCount": 21,
     "prices": [
      2,
      2
@@ -646,13 +646,13 @@
     "netVsToday": 22917.23999141322,
     "netVsTier0": 132591.46138582946,
     "m3PerHa": 1522.2703148142687,
-    "farmerNetPer": 5783.208002362458,
+    "farmerNetPer": 5783.2080023624585,
     "discomNet": 23639.542840960894,
     "firmMW": 0,
-    "publicCost": 560922.7605494955,
-    "publicPerM3": 4.230459146364333,
-    "co2": 131.77651960302651,
-    "kwhPerHa": 135.78694678161395
+    "publicCost": 560922.7605494956,
+    "publicPerM3": 4.230459146364334,
+    "co2": 131.77651960302657,
+    "kwhPerHa": 135.78694678161398
    },
    {
     "seed": 23,
@@ -662,7 +662,7 @@
    {
     "seed": 24,
     "feasible": true,
-    "feasibleCount": 43,
+    "feasibleCount": 46,
     "prices": [
      4,
      2
@@ -676,15 +676,15 @@
     "farmerNetPer": 10272.013719608165,
     "discomNet": 216338.68604383816,
     "firmMW": 0.09339048589954833,
-    "publicCost": 795634.6527159306,
-    "publicPerM3": 3.964621417876914,
+    "publicCost": 795634.6527159307,
+    "publicPerM3": 3.9646214178769146,
     "co2": 169.14077130814312,
     "kwhPerHa": 174.67053890239723
    },
    {
     "seed": 25,
     "feasible": true,
-    "feasibleCount": 43,
+    "feasibleCount": 44,
     "prices": [
      3,
      3
@@ -694,19 +694,19 @@
     "partN": 68,
     "netVsToday": 25837.370124895824,
     "netVsTier0": 124616.03394788684,
-    "m3PerHa": 931.0873843615848,
+    "m3PerHa": 931.087384361585,
     "farmerNetPer": 7488.683968845658,
-    "discomNet": 55531.79181186081,
+    "discomNet": 55531.79181186078,
     "firmMW": 0.037511714959555485,
     "publicCost": 779199.3217133216,
     "publicPerM3": 6.252801481703188,
     "co2": 135.5292533092062,
-    "kwhPerHa": 74.66525939334026
+    "kwhPerHa": 74.66525939334028
    },
    {
     "seed": 26,
     "feasible": true,
-    "feasibleCount": 6,
+    "feasibleCount": 7,
     "prices": [
      4,
      0
@@ -716,9 +716,9 @@
     "partN": 19,
     "netVsToday": -58967.711170806266,
     "netVsTier0": 40543.64645707067,
-    "m3PerHa": 1079.2210979523636,
+    "m3PerHa": 1079.2210979523638,
     "farmerNetPer": 10508.981338086329,
-    "discomNet": 155604.81212810686,
+    "discomNet": 155604.81212810674,
     "firmMW": 0.062319970933395016,
     "publicCost": 223265.83247170702,
     "publicPerM3": 5.506801977175644,
@@ -733,7 +733,7 @@
    {
     "seed": 28,
     "feasible": true,
-    "feasibleCount": 43,
+    "feasibleCount": 47,
     "prices": [
      4,
      2
@@ -741,21 +741,21 @@
     "rechargeScale": 0.9046,
     "active": 3,
     "partN": 55,
-    "netVsToday": 40504.0629156703,
+    "netVsToday": 40504.06291567056,
     "netVsTier0": 132334.57304556886,
-    "m3PerHa": 1385.032354172116,
-    "farmerNetPer": 9575.259290346974,
+    "m3PerHa": 1385.0323541721161,
+    "farmerNetPer": 9575.259290346976,
     "discomNet": 171678.0924528378,
     "firmMW": 0.07530757166846551,
-    "publicCost": 621618.5249491328,
-    "publicPerM3": 4.697325201140605,
+    "publicCost": 621618.5249491329,
+    "publicPerM3": 4.697325201140606,
     "co2": 151.0968533400093,
-    "kwhPerHa": 121.62305310630366
+    "kwhPerHa": 121.62305310630374
    },
    {
     "seed": 29,
     "feasible": true,
-    "feasibleCount": 51,
+    "feasibleCount": 55,
     "prices": [
      4,
      2.5
@@ -764,20 +764,20 @@
     "active": 6,
     "partN": 106,
     "netVsToday": 142894.5224174605,
-    "netVsTier0": 254799.08206748235,
+    "netVsTier0": 254799.08206748255,
     "m3PerHa": 1271.421549282902,
     "farmerNetPer": 9170.204046755656,
     "discomNet": 175076.5328169046,
     "firmMW": 0.09138771406760232,
-    "publicCost": 1214919.6232526118,
-    "publicPerM3": 4.768147567073441,
+    "publicCost": 1214919.623252612,
+    "publicPerM3": 4.768147567073438,
     "co2": 164.60541375100325,
-    "kwhPerHa": 127.76796891209042
+    "kwhPerHa": 127.76796891209044
    },
    {
     "seed": 30,
     "feasible": true,
-    "feasibleCount": 47,
+    "feasibleCount": 50,
     "prices": [
      1,
      2.5
@@ -785,18 +785,19 @@
     "rechargeScale": 0.9813,
     "active": 4,
     "partN": 65,
-    "netVsToday": 56982.67577527411,
+    "netVsToday": 56982.67577527385,
     "netVsTier0": 167395.68829735278,
-    "m3PerHa": 1452.1391666012898,
-    "farmerNetPer": 6686.552664888017,
-    "discomNet": 351057.1838618989,
+    "m3PerHa": 1452.1391666012903,
+    "farmerNetPer": 6686.552664888018,
+    "discomNet": 299360.2427047761,
     "firmMW": 0.04776835830920899,
-    "publicCost": 759235.8194260075,
-    "publicPerM3": 4.535575719712335,
+    "publicCost": 707538.8782688847,
+    "publicPerM3": 4.2267449386871325,
     "co2": 156.14590638128485,
-    "kwhPerHa": 163.69263219186166
+    "kwhPerHa": 163.6926321918617
    }
   ],
+  "discomFloor": 0.3,
   "flexPositive": 20,
   "waterTol": 0.1
  },
@@ -806,13 +807,13 @@
    "seed": 12,
    "rechargeScale": 0.9293,
    "flexPrice": 0,
-   "bonus": 2
+   "bonus": 3
   },
   "controlParams": {
    "seed": 112,
    "rechargeScale": 0.9221
   },
-  "feasibleDesigns": 41,
+  "feasibleDesigns": 48,
   "planGrid": [
    [
     {
@@ -871,24 +872,24 @@
      }
     },
     {
-     "f": 0,
+     "f": 1,
      "w": 151849,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
     {
-     "f": 0,
+     "f": 1,
      "w": 153273,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -972,13 +973,13 @@
      }
     },
     {
-     "f": 0,
+     "f": 1,
      "w": 123848,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -1018,13 +1019,13 @@
    ],
    [
     {
-     "f": 0,
+     "f": 1,
      "w": 27963,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -1073,13 +1074,13 @@
      }
     },
     {
-     "f": 0,
+     "f": 1,
      "w": 122587,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -1119,13 +1120,13 @@
    ],
    [
     {
-     "f": 0,
+     "f": 1,
      "w": 35921,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -1174,13 +1175,13 @@
      }
     },
     {
-     "f": 0,
+     "f": 1,
      "w": 122587,
      "checks": {
       "water": true,
       "service": true,
       "discom": true,
-      "budget": false,
+      "budget": true,
       "enrolled": true
      }
     },
@@ -1742,62 +1743,62 @@
    "cropShift": 8,
    "lowCoverage": 0,
    "notJoined": 0,
-   "members": 60,
-   "memberHa": 80.2,
+   "members": 63,
+   "memberHa": 83.1,
    "feederHa": 358.4
   },
   "water": {
-   "netVsTier0": 151849,
-   "netVsToday": 45154,
-   "m3PerHa": 1683,
+   "netVsTier0": 153273,
+   "netVsToday": 46577,
+   "m3PerHa": 1636,
    "tier0VsToday": 106695
   },
   "energy": {
-   "kwhPerHa": 296,
+   "kwhPerHa": 282,
    "co2VsToday": 134,
    "co2Tier0": 114
   },
   "grid": {
-   "firmMW": 0.052,
+   "firmMW": 0.054,
    "peakToday": 0.167,
    "peakTier0": 0.364,
-   "peakNeer": 0.305,
+   "peakNeer": 0.303,
    "feederLimitMW": 0.74
   },
   "money": {
    "flexPay": 0,
-   "bonusPay": 319377,
-   "farmerNetPer": 4448,
-   "farmerGrossPer": 5323,
-   "discomNet": 268584,
-   "discomGross": 268584,
-   "discomPays": 0,
-   "publicCost": 640938,
-   "publicPerM3": 4.22,
-   "waterContract": 319377,
+   "bonusPay": 484658,
+   "farmerNetPer": 6764,
+   "farmerGrossPer": 7693,
+   "discomNet": 196087,
+   "discomGross": 280125,
+   "discomPays": 84037,
+   "publicCost": 728470,
+   "publicPerM3": 4.75,
+   "waterContract": 484658,
    "programme": {
-    "capex": 360000,
-    "capexAnnual": 73946,
-    "opex": 199392,
-    "ivr": 7392,
+    "capex": 378000,
+    "capexAnnual": 77643,
+    "opex": 201412,
+    "ivr": 7762,
     "jalSathi": 84000,
-    "calib": 24000,
-    "platform": 9000,
+    "calib": 25200,
+    "platform": 9450,
     "verify": 75000,
-    "margin": 27334,
-    "total": 300672,
+    "margin": 27905,
+    "total": 306960,
     "jalSathis": 1,
-    "perPumpWeek": 179
+    "perPumpWeek": 174
    },
-   "trc": 0.44,
-   "rim": 14.11,
+   "trc": 0.45,
+   "rim": 2.72,
    "reg": {
     "fy": "2027-28",
     "targetMW": 200.27425,
     "shortfallMW": 100.27425,
-    "penaltyAvoided": 103177.3638775904,
+    "penaltyAvoided": 107860.48918576889,
     "incentive": 0,
-    "counted": 103177.3638775904,
+    "counted": 107860.48918576889,
     "note": "Avoided penalty on verified peak-relief MW, up to the DISCOM shortfall."
    }
   },
@@ -1842,18 +1843,18 @@
      "co2t": 21.28
     },
     "neer": {
-     "m3": 131356,
-     "kwh": 35877,
-     "surplusKwh": 19832,
-     "peakMWavg": 0.305,
+     "m3": 131179,
+     "kwh": 35847,
+     "surplusKwh": 19858,
+     "peakMWavg": 0.303,
      "maxMW": 0.74,
      "coverage": 0.9582,
-     "co2t": 19.65
+     "co2t": 19.62
     },
     "event": {
-     "offeredMW": 0.054,
-     "deliveredMW": 0.054,
-     "baselineMW": 0.061
+     "offeredMW": 0.056,
+     "deliveredMW": 0.056,
+     "baselineMW": 0.062
     }
    },
    {
@@ -1889,18 +1890,18 @@
      "co2t": 21.21
     },
     "neer": {
-     "m3": 139298,
-     "kwh": 37082,
-     "surplusKwh": 20433,
-     "peakMWavg": 0.293,
+     "m3": 139321,
+     "kwh": 37135,
+     "surplusKwh": 20534,
+     "peakMWavg": 0.291,
      "maxMW": 0.74,
      "coverage": 0.9278,
-     "co2t": 20.21
+     "co2t": 20.2
     },
     "event": {
-     "offeredMW": 0.052,
-     "deliveredMW": 0.052,
-     "baselineMW": 0.061
+     "offeredMW": 0.054,
+     "deliveredMW": 0.054,
+     "baselineMW": 0.063
     }
    },
    {
@@ -2011,19 +2012,19 @@
      0,
      0,
      0,
-     82,
-     370,
-     333,
-     311,
+     88,
+     367,
+     329,
+     310,
      271,
-     716,
+     715,
+     601,
      604,
-     603,
      557,
-     547,
-     357,
-     191,
-     184,
+     551,
+     351,
+     192,
+     185,
      0,
      0,
      0,
@@ -2091,19 +2092,19 @@
      0,
      0,
      0,
-     127,
-     355,
-     312,
+     132,
+     352,
      308,
+     304,
      259,
-     645,
-     629,
-     643,
-     608,
-     602,
+     646,
+     637,
+     642,
+     610,
+     606,
      401,
      172,
-     235,
+     234,
      0,
      0,
      0,
@@ -2234,7 +2235,7 @@
     "soeToday": 125,
     "soeTier0": 128,
     "soeNeer": 114,
-    "part": 15,
+    "part": 16,
     "n": 20,
     "budgetUse": [
      68,
@@ -2362,11 +2363,11 @@
     "soeToday": 151,
     "soeTier0": 154,
     "soeNeer": 137,
-    "part": 16,
+    "part": 18,
     "n": 20,
     "budgetUse": [
-     92,
-     86,
+     90,
+     87,
      95
     ]
    },
@@ -2391,7 +2392,7 @@
    "reliefRabi": [
     {
      "requestMW": 0.02,
-     "offeredMW": 0.054,
+     "offeredMW": 0.056,
      "acceptedMW": 0.02,
      "deliveredMW": 0.02,
      "refusedMW": 0,
@@ -2399,7 +2400,7 @@
     },
     {
      "requestMW": 0.05,
-     "offeredMW": 0.054,
+     "offeredMW": 0.056,
      "acceptedMW": 0.05,
      "deliveredMW": 0.05,
      "refusedMW": 0,
@@ -2407,34 +2408,34 @@
     },
     {
      "requestMW": 0.1,
-     "offeredMW": 0.054,
-     "acceptedMW": 0.054,
-     "deliveredMW": 0.054,
-     "refusedMW": 0.046,
+     "offeredMW": 0.056,
+     "acceptedMW": 0.056,
+     "deliveredMW": 0.056,
+     "refusedMW": 0.044,
      "binding": "baseline"
     },
     {
      "requestMW": 0.15,
-     "offeredMW": 0.054,
-     "acceptedMW": 0.054,
-     "deliveredMW": 0.054,
-     "refusedMW": 0.096,
+     "offeredMW": 0.056,
+     "acceptedMW": 0.056,
+     "deliveredMW": 0.056,
+     "refusedMW": 0.094,
      "binding": "baseline"
     },
     {
      "requestMW": 0.2,
-     "offeredMW": 0.054,
-     "acceptedMW": 0.054,
-     "deliveredMW": 0.054,
-     "refusedMW": 0.146,
+     "offeredMW": 0.056,
+     "acceptedMW": 0.056,
+     "deliveredMW": 0.056,
+     "refusedMW": 0.144,
      "binding": "baseline"
     },
     {
      "requestMW": 0.3,
-     "offeredMW": 0.054,
-     "acceptedMW": 0.054,
-     "deliveredMW": 0.054,
-     "refusedMW": 0.246,
+     "offeredMW": 0.056,
+     "acceptedMW": 0.056,
+     "deliveredMW": 0.056,
+     "refusedMW": 0.244,
      "binding": "baseline"
     }
    ],
@@ -2495,80 +2496,97 @@
    "key": "base",
    "name": "Base case (real Dudu data, 15% summer cropping)",
    "feasible": true,
-   "feasibleCount": 41,
+   "feasibleCount": 48,
    "prices": [
     0,
-    2
+    3
    ],
    "active": 4,
-   "partN": 60,
-   "netVsTier0": 151849,
-   "netVsToday": 45154,
-   "farmerNetPer": 4448,
-   "discomNet": 268584,
-   "firmMW": 0.052,
-   "publicPerM3": 4.22,
+   "partN": 63,
+   "netVsTier0": 153273,
+   "netVsToday": 46577,
+   "farmerNetPer": 6764,
+   "discomNet": 196087,
+   "firmMW": 0.054,
+   "publicPerM3": 4.75,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.303,
+   "publicPerMember": 11563,
+   "discomPays": 84037,
    "why": null
   },
   {
    "key": "summer10",
    "name": "Summer cropping 10% of farms",
    "feasible": true,
-   "feasibleCount": 51,
+   "feasibleCount": 55,
    "prices": [
     0.5,
-    2.5
+    3
    ],
    "active": 4,
-   "partN": 64,
-   "netVsTier0": 154841,
-   "netVsToday": 48944,
-   "farmerNetPer": 5692,
-   "discomNet": 286857,
+   "partN": 65,
+   "netVsTier0": 155640,
+   "netVsToday": 49742,
+   "farmerNetPer": 6834,
+   "discomNet": 219329,
    "firmMW": 0.058,
-   "publicPerM3": 4.71,
+   "publicPerM3": 4.78,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.299,
+   "publicPerMember": 11455,
+   "discomPays": 93998,
    "why": null
   },
   {
    "key": "summer25",
    "name": "Summer cropping 25% of farms",
    "feasible": true,
-   "feasibleCount": 5,
+   "feasibleCount": 13,
    "prices": [
-    4,
-    0
+    0,
+    0.5
    ],
    "active": 1,
-   "partN": 19,
-   "netVsTier0": 36073,
-   "netVsToday": -73303,
-   "farmerNetPer": 8803,
-   "discomNet": 133645,
-   "firmMW": 0.058,
-   "publicPerM3": 6.16,
+   "partN": 13,
+   "netVsTier0": 46809,
+   "netVsToday": -62568,
+   "farmerNetPer": 880,
+   "discomNet": 192181,
+   "firmMW": 0.044,
+   "publicPerM3": 3.12,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.311,
+   "publicPerMember": 11243,
+   "discomPays": 82363,
    "why": null
   },
   {
    "key": "summer50",
    "name": "Summer cropping 50% (R1 assumption) with real May heat",
-   "feasible": false,
-   "feasibleCount": 0,
-   "prices": null,
+   "feasible": true,
+   "feasibleCount": 2,
+   "prices": [
+    1.5,
+    0
+   ],
    "active": 1,
-   "partN": 14,
-   "netVsTier0": 35875,
-   "netVsToday": -77234,
-   "farmerNetPer": 5284,
-   "discomNet": 240430,
-   "firmMW": 0.046,
-   "publicPerM3": 8.24,
-   "why": {
-    "water": true,
-    "service": true,
-    "discom": true,
-    "budget": false,
-    "enrolled": true
-   }
+   "partN": 17,
+   "netVsTier0": 21837,
+   "netVsToday": -91273,
+   "farmerNetPer": 2530,
+   "discomNet": 168319,
+   "firmMW": 0.05,
+   "publicPerM3": 9.33,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.3,
+   "publicPerMember": 11988,
+   "discomPays": 72137,
+   "why": null
   },
   {
    "key": "heat",
@@ -2577,13 +2595,18 @@
    "feasibleCount": 0,
    "prices": null,
    "active": 1,
-   "partN": 12,
-   "netVsTier0": 33489,
-   "netVsToday": -57090,
-   "farmerNetPer": 4379,
-   "discomNet": 242124,
-   "firmMW": 0.043,
-   "publicPerM3": 8.01,
+   "partN": 13,
+   "netVsTier0": 34219,
+   "netVsToday": -56359,
+   "farmerNetPer": 6465,
+   "discomNet": 178759,
+   "firmMW": 0.046,
+   "publicPerM3": 6.64,
+   "peakToday": 0.199,
+   "peakTier0": 0.376,
+   "peakNeer": 0.323,
+   "publicPerMember": 17489,
+   "discomPays": 76611,
    "why": {
     "water": true,
     "service": true,
@@ -2606,6 +2629,11 @@
    "discomNet": 0,
    "firmMW": 0,
    "publicPerM3": null,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.364,
+   "publicPerMember": 0,
+   "discomPays": 0,
    "why": {
     "water": true,
     "service": true,
@@ -2618,38 +2646,48 @@
    "key": "storage15",
    "name": "Only 15% of farms have a tank or pond",
    "feasible": true,
-   "feasibleCount": 44,
+   "feasibleCount": 47,
    "prices": [
     0.5,
-    2
+    2.5
    ],
    "active": 3,
    "partN": 50,
    "netVsTier0": 134012,
    "netVsToday": 21025,
-   "farmerNetPer": 5016,
-   "discomNet": 290235,
+   "farmerNetPer": 6310,
+   "discomNet": 218334,
    "firmMW": 0.056,
-   "publicPerM3": 4.16,
+   "publicPerM3": 4.11,
+   "peakToday": 0.162,
+   "peakTier0": 0.363,
+   "peakNeer": 0.297,
+   "publicPerMember": 11012,
+   "discomPays": 93572,
    "why": null
   },
   {
    "key": "compliance80",
    "name": "20% of member-weeks overridden",
    "feasible": true,
-   "feasibleCount": 50,
+   "feasibleCount": 54,
    "prices": [
     0,
-    2.5
+    3
    ],
    "active": 4,
-   "partN": 60,
-   "netVsTier0": 143679,
-   "netVsToday": 36984,
-   "farmerNetPer": 5427,
-   "discomNet": 256655,
-   "firmMW": 0.052,
-   "publicPerM3": 4.87,
+   "partN": 63,
+   "netVsTier0": 144749,
+   "netVsToday": 38054,
+   "farmerNetPer": 6346,
+   "discomNet": 187402,
+   "firmMW": 0.054,
+   "publicPerM3": 4.88,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.303,
+   "publicPerMember": 11203,
+   "discomPays": 80315,
    "why": null
   },
   {
@@ -2662,10 +2700,15 @@
    "partN": 8,
    "netVsTier0": 29109,
    "netVsToday": -77586,
-   "farmerNetPer": 5457,
-   "discomNet": 7875,
+   "farmerNetPer": 8717,
+   "discomNet": 5513,
    "firmMW": 0,
-   "publicPerM3": 8.55,
+   "publicPerM3": 9.37,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.364,
+   "publicPerMember": 34089,
+   "discomPays": 2363,
    "why": {
     "water": true,
     "service": true,
@@ -2678,7 +2721,7 @@
    "key": "noContract",
    "name": "No state water contract (DISCOM-only Plan B)",
    "feasible": true,
-   "feasibleCount": 19,
+   "feasibleCount": 21,
    "prices": [
     0,
     1
@@ -2691,25 +2734,35 @@
    "discomNet": 77847,
    "firmMW": 0.044,
    "publicPerM3": 2.16,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.312,
+   "publicPerMember": 5592,
+   "discomPays": 153848,
    "why": null
   },
   {
    "key": "fy27",
    "name": "FY2026-27 (no flexibility penalty yet)",
    "feasible": true,
-   "feasibleCount": 28,
+   "feasibleCount": 30,
    "prices": [
     0,
-    2
+    2.5
    ],
    "active": 4,
    "partN": 60,
    "netVsTier0": 151849,
    "netVsToday": 45154,
-   "farmerNetPer": 4448,
-   "discomNet": 165407,
+   "farmerNetPer": 5779,
+   "discomNet": 115785,
    "firmMW": 0.052,
-   "publicPerM3": 4.22,
+   "publicPerM3": 4.42,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.305,
+   "publicPerMember": 11186,
+   "discomPays": 49622,
    "why": null
   },
   {
@@ -2719,19 +2772,297 @@
    "feasibleCount": 0,
    "prices": null,
    "active": 1,
-   "partN": 12,
-   "netVsTier0": 37030,
-   "netVsToday": -69665,
-   "farmerNetPer": 4545,
-   "discomNet": 244468,
-   "firmMW": 0.042,
-   "publicPerM3": 7.3,
+   "partN": 13,
+   "netVsTier0": 37671,
+   "netVsToday": -69024,
+   "farmerNetPer": 6683,
+   "discomNet": 178923,
+   "firmMW": 0.045,
+   "publicPerM3": 6.11,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.313,
+   "publicPerMember": 17702,
+   "discomPays": 76681,
    "why": {
     "water": true,
     "service": true,
     "discom": true,
     "budget": false,
     "enrolled": true
+   }
+  },
+  {
+   "key": "rebound0",
+   "name": "No daytime rebound (daytime blocks add no pumping)",
+   "feasible": true,
+   "feasibleCount": 43,
+   "prices": [
+    0,
+    3
+   ],
+   "active": 4,
+   "partN": 63,
+   "netVsTier0": 120014,
+   "netVsToday": 122567,
+   "farmerNetPer": 6771,
+   "discomNet": 203208,
+   "firmMW": 0.053,
+   "publicPerM3": 6.05,
+   "peakToday": 0.167,
+   "peakTier0": 0.308,
+   "peakNeer": 0.228,
+   "publicPerMember": 11522,
+   "discomPays": 87089,
+   "why": null
+  },
+  {
+   "key": "rebound16",
+   "name": "Daytime rebound 16%",
+   "feasible": true,
+   "feasibleCount": 47,
+   "prices": [
+    4,
+    2
+   ],
+   "active": 3,
+   "partN": 53,
+   "netVsTier0": 146209,
+   "netVsToday": -52361,
+   "farmerNetPer": 8062,
+   "discomNet": 128516,
+   "firmMW": 0.059,
+   "publicPerM3": 3.93,
+   "peakToday": 0.167,
+   "peakTier0": 0.336,
+   "peakNeer": 0.256,
+   "publicPerMember": 10852,
+   "discomPays": 207694,
+   "why": null
+  },
+  {
+   "key": "rebound39",
+   "name": "Daytime rebound 39% (top of the solar-pump evidence)",
+   "feasible": true,
+   "feasibleCount": 49,
+   "prices": [
+    4,
+    2
+   ],
+   "active": 3,
+   "partN": 52,
+   "netVsTier0": 196188,
+   "netVsToday": -212275,
+   "farmerNetPer": 7980,
+   "discomNet": 169208,
+   "firmMW": 0.06,
+   "publicPerM3": 2.9,
+   "peakToday": 0.167,
+   "peakTier0": 0.386,
+   "peakNeer": 0.311,
+   "publicPerMember": 10960,
+   "discomPays": 194995,
+   "why": null
+  },
+  {
+   "key": "peakAware",
+   "name": "DISCOM plans its own blocks to avoid the 07-10 peak",
+   "feasible": true,
+   "feasibleCount": 1,
+   "prices": [
+    0,
+    0.5
+   ],
+   "active": 4,
+   "partN": 48,
+   "netVsTier0": -95519,
+   "netVsToday": 93850,
+   "farmerNetPer": 822,
+   "discomNet": 0,
+   "firmMW": 0,
+   "publicPerM3": null,
+   "peakToday": 0.167,
+   "peakTier0": 0,
+   "peakNeer": 0.002,
+   "publicPerMember": 11685,
+   "discomPays": 0,
+   "why": null
+  },
+  {
+   "key": "over105",
+   "name": "Over-irrigation only 5-20% (base 20-55%)",
+   "feasible": false,
+   "feasibleCount": 0,
+   "prices": null,
+   "active": 1,
+   "partN": 14,
+   "netVsTier0": 24358,
+   "netVsToday": -91327,
+   "farmerNetPer": 2805,
+   "discomNet": 44349,
+   "firmMW": 0,
+   "publicPerM3": 9.93,
+   "peakToday": 0.12,
+   "peakTier0": 0.286,
+   "peakNeer": 0.286,
+   "publicPerMember": 17282,
+   "discomPays": 19007,
+   "why": {
+    "water": true,
+    "service": true,
+    "discom": true,
+    "budget": false,
+    "enrolled": true
+   }
+  },
+  {
+   "key": "over110",
+   "name": "Over-irrigation 10-30%",
+   "feasible": false,
+   "feasibleCount": 0,
+   "prices": null,
+   "active": 1,
+   "partN": 14,
+   "netVsTier0": 29995,
+   "netVsToday": -83004,
+   "farmerNetPer": 4319,
+   "discomNet": 50248,
+   "firmMW": 0,
+   "publicPerM3": 8.69,
+   "peakToday": 0.136,
+   "peakTier0": 0.298,
+   "peakNeer": 0.298,
+   "publicPerMember": 18615,
+   "discomPays": 21535,
+   "why": {
+    "water": true,
+    "service": true,
+    "discom": true,
+    "budget": false,
+    "enrolled": true
+   }
+  },
+  {
+   "key": "noFloor",
+   "name": "No DISCOM floor (Round 2 first draft)",
+   "feasible": true,
+   "feasibleCount": 41,
+   "prices": [
+    0,
+    2
+   ],
+   "active": 4,
+   "partN": 60,
+   "netVsTier0": 151849,
+   "netVsToday": 45154,
+   "farmerNetPer": 4448,
+   "discomNet": 268584,
+   "firmMW": 0.052,
+   "publicPerM3": 4.22,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.305,
+   "publicPerMember": 10682,
+   "discomPays": 0,
+   "why": null
+  },
+  {
+   "key": "year2",
+   "name": "Glide path year 2 (allowance 130%)",
+   "feasible": true,
+   "feasibleCount": 3,
+   "prices": [
+    1,
+    0.5
+   ],
+   "active": 1,
+   "partN": 17,
+   "netVsTier0": 30797,
+   "netVsToday": -75899,
+   "farmerNetPer": 2582,
+   "discomNet": 187170,
+   "firmMW": 0.05,
+   "publicPerM3": 6.38,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.3,
+   "publicPerMember": 11566,
+   "discomPays": 80216,
+   "why": null
+  },
+  {
+   "key": "year3budget16",
+   "name": "Year 3 with a Rs 16,000 per member state budget",
+   "feasible": true,
+   "feasibleCount": 30,
+   "prices": [
+    0,
+    1.5
+   ],
+   "active": 1,
+   "partN": 12,
+   "netVsTier0": 37030,
+   "netVsToday": -69665,
+   "farmerNetPer": 3159,
+   "discomNet": 171128,
+   "firmMW": 0.042,
+   "publicPerM3": 4.87,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.315,
+   "publicPerMember": 15033,
+   "discomPays": 73341,
+   "why": null
+  },
+  {
+   "key": "year3budget20",
+   "name": "Year 3 with a Rs 20,000 per member state budget",
+   "feasible": true,
+   "feasibleCount": 66,
+   "prices": [
+    0,
+    3.5
+   ],
+   "active": 1,
+   "partN": 13,
+   "netVsTier0": 37671,
+   "netVsToday": -69024,
+   "farmerNetPer": 7977,
+   "discomNet": 178923,
+   "firmMW": 0.045,
+   "publicPerM3": 6.56,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.313,
+   "publicPerMember": 18995,
+   "discomPays": 76681,
+   "why": null
+  },
+  {
+   "key": "year4",
+   "name": "Glide path year 4 (allowance 110%)",
+   "feasible": false,
+   "feasibleCount": 0,
+   "prices": null,
+   "active": 0,
+   "partN": 0,
+   "netVsTier0": 0,
+   "netVsToday": -106695,
+   "farmerNetPer": 0,
+   "discomNet": 0,
+   "firmMW": 0,
+   "publicPerM3": null,
+   "peakToday": 0.167,
+   "peakTier0": 0.364,
+   "peakNeer": 0.364,
+   "publicPerMember": 0,
+   "discomPays": 0,
+   "why": {
+    "water": true,
+    "service": true,
+    "discom": true,
+    "budget": false,
+    "enrolled": false
    }
   }
  ],
@@ -2866,42 +3197,42 @@
     }
    ]
   },
-  "ctrlFactor": 0.988,
+  "ctrlFactor": 0.946,
   "accuracy": {
    "counterfactualBiasUncorrected": [
-    -0.045,
-    0.038,
-    0.132
+    -0.102,
+    0.014,
+    0.098
    ],
    "counterfactualBiasCorrected": [
-    -0.069,
-    0.01,
-    0.097
+    -0.09,
+    -0.021,
+    0.061
    ],
    "weeklyPumpCvRmse": [
-    0.167,
-    0.196,
-    0.253
+    0.168,
+    0.188,
+    0.218
    ],
    "seasonPumpCvRmse": [
     0.062,
     0.085,
-    0.19
+    0.122
    ],
    "seasonNmbe": [
-    -0.173,
-    -0.029,
-    0.061
+    -0.1,
+    -0.022,
+    0.059
    ],
    "feederBias": [
-    -0.061,
-    0.029,
-    0.173
+    -0.059,
+    0.022,
+    0.1
    ],
    "naiveBias": [
-    -0.098,
-    -0.008,
-    0.136
+    -0.095,
+    -0.012,
+    0.062
    ],
    "ashrae": {
     "monthlyCvRmseMax": 0.15,
@@ -2910,42 +3241,42 @@
   },
   "settlement": {
    "captureRate": [
-    0.638,
-    0.861,
-    1.228
+    0.568,
+    0.795,
+    1.07
    ],
    "overpayment": [
-    -0.362,
-    -0.139,
-    0.228
+    -0.432,
+    -0.205,
+    0.07
    ],
    "main": {
-    "members": 60,
-    "paidWater": 226774,
-    "advances": 205324,
-    "recovered": 1459,
+    "members": 63,
+    "paidWater": 364720,
+    "advances": 328055,
+    "recovered": 1484,
     "paidFlex": 0,
-    "trueSavedM3": 114350,
-    "verifiedM3": 113387,
-    "forfeited": 5854,
-    "overrideWeeks": 91,
-    "gapWeeks": 25
+    "trueSavedM3": 106964,
+    "verifiedM3": 121573,
+    "forfeited": 14466,
+    "overrideWeeks": 95,
+    "gapWeeks": 32
    }
   },
   "gaming": {
-   "windfallNaive": 545921,
-   "windfallOurs": 30558,
-   "catchRate": 0.484,
-   "falseFlagRate": 0.014,
+   "windfallNaive": 835630,
+   "windfallOurs": 45998,
+   "catchRate": 0.589,
+   "falseFlagRate": 0.046,
    "inflatorPaidVsTrue": [
-    0.75,
-    1.06,
-    1.51
+    0.43,
+    0.67,
+    1.16
    ],
    "honestPaidVsTrue": [
-    0.6,
-    0.83,
-    1.18
+    0.57,
+    0.82,
+    1.11
    ]
   },
   "power": [
@@ -2983,7 +3314,18 @@
     }
    }
   ],
-  "memberSaveShare": 0.26,
+  "hostile": {
+   "model": "fixed irrigation turns every 10-14 days, sized to the season average, ignoring weekly weather",
+   "seasonPumpCvRmse": 0.198,
+   "weeklyPumpCvRmse": 0.834,
+   "seasonNmbe": -0.018,
+   "captureRate": 0.146
+  },
+  "rules": {
+   "flagRatio": 1.15,
+   "capRatio": 0.9
+  },
+  "memberSaveShare": 0.254,
   "options": {
    "seed": 7,
    "dailyNoise": 0.18,
@@ -2996,9 +3338,10 @@
    "compliance": 0.9,
    "inflators": 0.15,
    "inflateBy": 0.25,
-   "flagRatio": 1.2,
-   "capRatio": 1.1,
-   "bonus": 2,
+   "flagRatio": 1.15,
+   "capRatio": 0.9,
+   "logModel": "weather",
+   "bonus": 3,
    "flexPrice": 0
   }
  },
@@ -3016,281 +3359,271 @@
    {
     "week": "2023-12-01",
     "need": 5.9,
-    "kwh": 18.3,
-    "fit": 19.4
+    "kwh": 22.2,
+    "fit": 18.4
    },
    {
     "week": "2023-12-08",
     "need": 10.2,
-    "kwh": 33.7,
-    "fit": 36
+    "kwh": 36.9,
+    "fit": 31.8
    },
    {
     "week": "2023-12-15",
     "need": 14,
-    "kwh": 55.1,
-    "fit": 50.7
+    "kwh": 61.3,
+    "fit": 43.7
    },
    {
     "week": "2023-12-22",
     "need": 18.6,
-    "kwh": 76.6,
-    "fit": 68.4
+    "kwh": 69.6,
+    "fit": 58.1
    },
    {
     "week": "2023-12-29",
     "need": 18.6,
-    "kwh": 71,
-    "fit": 68.4
+    "kwh": 75,
+    "fit": 58.1
    },
    {
     "week": "2024-01-05",
     "need": 18.2,
-    "kwh": 57.2,
-    "fit": 66.9
+    "kwh": 72.7,
+    "fit": 56.9
    },
    {
     "week": "2024-01-12",
     "need": 23.6,
-    "kwh": 91.9,
-    "fit": 87.7
+    "kwh": 103.6,
+    "fit": 73.8
    },
    {
     "week": "2024-01-19",
     "need": 23.2,
-    "kwh": 80.9,
-    "fit": 86.2
+    "kwh": 103.3,
+    "fit": 72.5
    },
    {
     "week": "2024-01-26",
     "need": 26.7,
-    "kwh": 96.5,
-    "fit": 99.7
+    "kwh": 109.2,
+    "fit": 83.5
    },
    {
     "week": "2024-02-02",
     "need": 23.5,
-    "kwh": 93.2,
-    "fit": 87.3
+    "kwh": 105,
+    "fit": 73.4
    },
    {
     "week": "2024-02-09",
     "need": 28,
-    "kwh": 111.2,
-    "fit": 104.7
+    "kwh": 105.4,
+    "fit": 87.5
    },
    {
     "week": "2024-02-16",
     "need": 40.6,
-    "kwh": 166.3,
-    "fit": 153.3
+    "kwh": 178,
+    "fit": 127
    },
    {
     "week": "2024-02-23",
     "need": 34.8,
-    "kwh": 133.4,
-    "fit": 130.9
+    "kwh": 128.9,
+    "fit": 108.8
    },
    {
     "week": "2024-03-01",
     "need": 32.4,
-    "kwh": 99.7,
-    "fit": 121.7
+    "kwh": 130.3,
+    "fit": 101.3
    },
    {
     "week": "2024-03-08",
     "need": 27.9,
-    "kwh": 107.4,
-    "fit": 104.3
+    "kwh": 115.2,
+    "fit": 87.2
    }
   ],
   "pilot": [
    {
     "week": "2024-12-01",
     "need": 7.7,
-    "kwh": 13,
-    "baseline": 26,
+    "kwh": 13.2,
+    "baseline": 22.7,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-08",
     "need": 10.7,
-    "kwh": 23.3,
-    "baseline": 37.5,
+    "kwh": 25.1,
+    "baseline": 31.6,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-15",
     "need": 12.6,
-    "kwh": 30.1,
-    "baseline": 44.7,
+    "kwh": 21.1,
+    "baseline": 37.2,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-22",
     "need": 10.3,
-    "kwh": 18.4,
-    "baseline": 36,
+    "kwh": 24.1,
+    "baseline": 30.4,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-29",
     "need": 17.6,
-    "kwh": 40.5,
-    "baseline": 63.8,
+    "kwh": 34,
+    "baseline": 52,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-01-05",
     "need": 20.3,
-    "kwh": 41.8,
-    "baseline": 74.1,
-    "override": false,
+    "kwh": 71.2,
+    "baseline": 60,
+    "override": true,
     "gap": false
    },
    {
     "week": "2025-01-12",
     "need": 15.7,
-    "kwh": 57.4,
-    "baseline": 56.5,
-    "override": true,
+    "kwh": 31.4,
+    "baseline": 46.4,
+    "override": false,
     "gap": false
    },
    {
     "week": "2025-01-19",
     "need": 23.6,
-    "kwh": 48.5,
-    "baseline": 86.6,
+    "kwh": 53.1,
+    "baseline": 69.8,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-01-26",
     "need": 28.3,
-    "kwh": 55.4,
-    "baseline": 104.6,
+    "kwh": 45.6,
+    "baseline": 83.7,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-02",
     "need": 29.2,
-    "kwh": 62.3,
-    "baseline": 108,
+    "kwh": 66.1,
+    "baseline": 86.4,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-09",
     "need": 39,
-    "kwh": 91.7,
-    "baseline": 145.3,
+    "kwh": 80.8,
+    "baseline": 115.4,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-16",
     "need": 39.8,
-    "kwh": 84.5,
-    "baseline": 148.4,
+    "kwh": 98,
+    "baseline": 117.7,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-23",
     "need": 35.8,
-    "kwh": 91,
-    "baseline": 133.1,
+    "kwh": 75.7,
+    "baseline": 105.9,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-03-02",
     "need": 38.8,
-    "kwh": 84.3,
-    "baseline": 144.6,
+    "kwh": 76.5,
+    "baseline": 114.8,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-03-09",
     "need": 34.2,
-    "kwh": 69.9,
-    "baseline": 127,
-    "override": false,
+    "kwh": 140.5,
+    "baseline": 101.2,
+    "override": true,
     "gap": false
    }
   ],
   "lines": [
    {
     "week": "2024-12-01",
-    "metered": 13,
-    "baseline": 25.9,
-    "savedM3": 90,
-    "water": 144,
+    "metered": 13.2,
+    "baseline": 22.6,
+    "savedM3": 63,
+    "water": 151,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-08",
-    "metered": 23.3,
-    "baseline": 37.4,
-    "savedM3": 98.1,
-    "water": 157,
+    "metered": 25.1,
+    "baseline": 31.5,
+    "savedM3": 43.7,
+    "water": 105,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-15",
-    "metered": 30.1,
-    "baseline": 44.7,
-    "savedM3": 101.3,
-    "water": 162,
+    "metered": 21.1,
+    "baseline": 37.2,
+    "savedM3": 108.7,
+    "water": 261,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-22",
-    "metered": 18.4,
-    "baseline": 36,
-    "savedM3": 122.6,
-    "water": 196,
+    "metered": 24.1,
+    "baseline": 30.5,
+    "savedM3": 42.9,
+    "water": 103,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2024-12-29",
-    "metered": 40.5,
-    "baseline": 63.6,
-    "savedM3": 160.9,
-    "water": 257,
+    "metered": 34,
+    "baseline": 51.9,
+    "savedM3": 120.8,
+    "water": 290,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-01-05",
-    "metered": 41.8,
-    "baseline": 74.1,
-    "savedM3": 224.8,
-    "water": 360,
-    "flex": 0,
-    "override": false,
-    "gap": false
-   },
-   {
-    "week": "2025-01-12",
-    "metered": 57.4,
-    "baseline": 56.4,
+    "metered": 71.2,
+    "baseline": 60,
     "savedM3": 0,
     "water": 0,
     "flex": 0,
@@ -3298,83 +3631,93 @@
     "gap": false
    },
    {
+    "week": "2025-01-12",
+    "metered": 31.4,
+    "baseline": 46.3,
+    "savedM3": 100.5,
+    "water": 241,
+    "flex": 0,
+    "override": false,
+    "gap": false
+   },
+   {
     "week": "2025-01-19",
-    "metered": 48.5,
-    "baseline": 86.8,
-    "savedM3": 266.4,
-    "water": 426,
+    "metered": 53.1,
+    "baseline": 69.9,
+    "savedM3": 113.6,
+    "water": 273,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-01-26",
-    "metered": 55.4,
-    "baseline": 104.7,
-    "savedM3": 343.3,
-    "water": 549,
+    "metered": 45.6,
+    "baseline": 83.8,
+    "savedM3": 257.9,
+    "water": 619,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-02",
-    "metered": 62.3,
-    "baseline": 108.1,
-    "savedM3": 319,
-    "water": 510,
+    "metered": 66.1,
+    "baseline": 86.5,
+    "savedM3": 137.4,
+    "water": 330,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-09",
-    "metered": 91.7,
-    "baseline": 145.2,
-    "savedM3": 372.2,
-    "water": 596,
+    "metered": 80.8,
+    "baseline": 115.2,
+    "savedM3": 232.2,
+    "water": 557,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-16",
-    "metered": 84.5,
-    "baseline": 148.4,
-    "savedM3": 444.5,
-    "water": 711,
+    "metered": 98,
+    "baseline": 117.7,
+    "savedM3": 133,
+    "water": 319,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-02-23",
-    "metered": 91,
-    "baseline": 133.1,
-    "savedM3": 293.1,
-    "water": 469,
+    "metered": 75.7,
+    "baseline": 105.9,
+    "savedM3": 203.9,
+    "water": 489,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-03-02",
-    "metered": 84.3,
-    "baseline": 144.8,
-    "savedM3": 420.7,
-    "water": 673,
+    "metered": 76.5,
+    "baseline": 114.9,
+    "savedM3": 259.3,
+    "water": 622,
     "flex": 0,
     "override": false,
     "gap": false
    },
    {
     "week": "2025-03-09",
-    "metered": 69.9,
-    "baseline": 126.9,
-    "savedM3": 396.6,
-    "water": 635,
+    "metered": 140.5,
+    "baseline": 101.1,
+    "savedM3": 0,
+    "water": 0,
     "flex": 0,
-    "override": false,
+    "override": true,
     "gap": false
    }
   ],
@@ -3382,109 +3725,136 @@
    {
     "week": "2024-12-01",
     "need": 7.7,
-    "metered": 1956,
-    "baseline": 3930,
-    "habit": 2539
+    "metered": 1803,
+    "baseline": 4069,
+    "habit": 2294
    },
    {
     "week": "2024-12-08",
     "need": 10.7,
-    "metered": 3185,
-    "baseline": 4699,
-    "habit": 4116
+    "metered": 2954,
+    "baseline": 4795,
+    "habit": 3764
    },
    {
     "week": "2024-12-15",
     "need": 12.6,
-    "metered": 3942,
-    "baseline": 5186,
-    "habit": 4884
+    "metered": 3444,
+    "baseline": 5254,
+    "habit": 4476
    },
    {
     "week": "2024-12-22",
     "need": 10.3,
-    "metered": 3138,
-    "baseline": 4597,
-    "habit": 4051
+    "metered": 2829,
+    "baseline": 4698,
+    "habit": 3654
    },
    {
     "week": "2024-12-29",
     "need": 17.6,
-    "metered": 5004,
-    "baseline": 6468,
-    "habit": 6552
+    "metered": 4752,
+    "baseline": 6464,
+    "habit": 6109
    },
    {
     "week": "2025-01-05",
     "need": 20.3,
-    "metered": 5845,
-    "baseline": 7161,
-    "habit": 7611
+    "metered": 5434,
+    "baseline": 7117,
+    "habit": 7077
    },
    {
     "week": "2025-01-12",
     "need": 15.7,
-    "metered": 4714,
-    "baseline": 5981,
-    "habit": 6057
+    "metered": 4409,
+    "baseline": 6004,
+    "habit": 5485
    },
    {
     "week": "2025-01-19",
     "need": 23.6,
-    "metered": 6714,
-    "baseline": 8007,
-    "habit": 8721
+    "metered": 6218,
+    "baseline": 7915,
+    "habit": 8065
    },
    {
     "week": "2025-01-26",
     "need": 28.3,
-    "metered": 6250,
-    "baseline": 9212,
-    "habit": 8320
+    "metered": 4933,
+    "baseline": 9052,
+    "habit": 6476
    },
    {
     "week": "2025-02-02",
     "need": 29.2,
-    "metered": 6767,
-    "baseline": 9443,
-    "habit": 8614
+    "metered": 7367,
+    "baseline": 9270,
+    "habit": 9593
    },
    {
     "week": "2025-02-09",
     "need": 39,
-    "metered": 8633,
-    "baseline": 11955,
-    "habit": 11244
+    "metered": 8638,
+    "baseline": 11640,
+    "habit": 11139
    },
    {
     "week": "2025-02-16",
     "need": 39.8,
-    "metered": 8967,
-    "baseline": 12161,
-    "habit": 11480
+    "metered": 8628,
+    "baseline": 11834,
+    "habit": 11329
    },
    {
     "week": "2025-02-23",
     "need": 35.8,
-    "metered": 8453,
-    "baseline": 11135,
-    "habit": 11061
+    "metered": 8302,
+    "baseline": 10866,
+    "habit": 10770
    },
    {
     "week": "2025-03-02",
     "need": 38.8,
-    "metered": 8577,
-    "baseline": 11904,
-    "habit": 11187
+    "metered": 8692,
+    "baseline": 11592,
+    "habit": 11076
    },
    {
     "week": "2025-03-09",
     "need": 34.2,
-    "metered": 8279,
-    "baseline": 10725,
-    "habit": 10701
+    "metered": 8137,
+    "baseline": 10479,
+    "habit": 10458
    }
   ]
+ },
+ "context": {
+  "feederTodayM3": 2773089,
+  "duduIrrigationM3": 52851000,
+  "duduFeederEquivalents": 19.1,
+  "duduOverdraftM3": 27238000,
+  "publicPerM3VsToday": 15.64,
+  "publicPerM3VsTodayMedian": 14.86,
+  "farmerWeeklyGain": 268,
+  "wheatRevenuePerHa": 55000,
+  "memberMeanHa": 1.32,
+  "stageBands": {
+   "upTo100": {
+    "blocks": 83,
+    "irrigationHam": 187652
+   },
+   "from100to130": {
+    "blocks": 47,
+    "irrigationHam": 158254
+   },
+   "above130": {
+    "blocks": 158,
+    "irrigationHam": 1007685
+   }
+  },
+  "closedShareVsTier0": 0.1043,
+  "closedShareVsToday": 0.0339
  },
  "costs": {
   "unit": {
@@ -3497,39 +3867,39 @@
   "shadowPilot": {
    "treatmentFeeders": 2,
    "controlFeeders": 2,
-   "members": 126,
+   "members": 128,
    "controlPumps": 120,
-   "loggers": 246,
-   "capex": 1476000,
-   "flowTests": 98400,
+   "loggers": 248,
+   "capex": 1488000,
+   "flowTests": 99200,
    "jalSathi": 84000,
-   "comms": 33653,
+   "comms": 33870,
    "fieldOps": 240000,
    "evaluation": 150000,
    "months": 6,
-   "total": 2082053
+   "total": 2095070
   },
   "paidPilot": {
    "treatmentFeeders": 6,
    "controlFeeders": 6,
-   "members": 378,
+   "members": 384,
    "controlPumps": 360,
-   "loggers": 738,
-   "capex": 4428000,
-   "flowTests": 295200,
+   "loggers": 744,
+   "capex": 4464000,
+   "flowTests": 297600,
    "jalSathi": 168000,
-   "comms": 60960,
+   "comms": 61610,
    "fieldOps": 720000,
    "evaluation": 400000,
    "months": 6,
-   "total": 6072160
+   "total": 6111210
   },
   "perFeederYear": {
-   "programme": 300672,
-   "capexAnnual": 73946,
-   "opex": 199392,
-   "publicCost": 640938,
-   "perMemberPublic": 10682
+   "programme": 306960,
+   "capexAnnual": 77643,
+   "opex": 201412,
+   "publicCost": 728470,
+   "perMemberPublic": 11563
   },
   "prototypeCashInr": 0
  },
@@ -3539,10 +3909,10 @@
   "oeIrrigationDraftHam": 1165940,
   "feeders1000": {
    "feeders": 1000,
-   "waterM3": 148607000,
-   "publicCr": 71.6,
-   "capexCr": 37.8,
-   "members": 63000,
+   "waterM3": 148742000,
+   "publicCr": 71.8,
+   "capexCr": 38.4,
+   "members": 64000,
    "peakMW": 63
   }
  },
@@ -3611,9 +3981,9 @@
    "pass": "26 of 30"
   },
   "r2Headline": {
-   "netVsTier0": 148607,
-   "farmerNetPer": 6271,
-   "discomNet": 194118,
+   "netVsTier0": 148742,
+   "farmerNetPer": 7495,
+   "discomNet": 185119,
    "firmMW": 0.063,
    "pass": "28 of 30"
   }

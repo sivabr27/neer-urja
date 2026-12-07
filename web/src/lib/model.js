@@ -96,7 +96,15 @@ export function timetable(season = 'rabi', day = 1) {
 /* Measurement & verification run (cached for the default options). */
 const mvCache = {};
 export function mvRun(o = {}) {
-  const opt = { compliance: 0.9, inflators: 0.15, seed: 7, bonus: IL.params.bonus, flexPrice: IL.params.flexPrice, ...o };
+  const opt = { compliance: 0.9, inflators: 0.15, seed: 7, bonus: IL.params.bonus, flexPrice: IL.params.flexPrice, ...R.mv.rules, ...o };
   const k = JSON.stringify(opt);
   return mvCache[k] || (mvCache[k] = MV.run({ treated: run(), control: runControl(), weather: WX, options: opt }));
 }
+
+/* Flexibility events (seed). A static host has no server, so the console keeps its state in the browser. */
+export const FLEX_SEED = () => [
+  { id: 'FR-118', from: 'JVVNL DF/DSM cell', direction: 'relief', season: 'rabi', start: 7, hours: 3, kw: 200, status: 'received', at: 'Today 16:05', day: 'Tomorrow' },
+  { id: 'FR-117', from: 'JVVNL DF/DSM cell', direction: 'relief', season: 'rabi', start: 8, hours: 2, kw: 40, status: 'delivered', at: '20 Jan 15:40', day: 'Today' },
+  { id: 'FR-116', from: 'JVVNL DF/DSM cell', direction: 'absorb', season: 'rabi', start: 11, hours: 2, kw: 60, status: 'settled', at: '18 Jan 15:12', day: '19 Jan' },
+  { id: 'FR-115', from: 'JVVNL DF/DSM cell', direction: 'relief', season: 'rabi', start: 7, hours: 3, kw: 120, status: 'settled', at: '15 Jan 17:02', day: '16 Jan' },
+];
