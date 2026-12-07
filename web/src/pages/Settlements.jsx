@@ -4,7 +4,7 @@ import { Card, PageHead, Btn, DataTable, Pill, Modal, Dl, useToast, useStored, P
 import { LineChart, Legend } from '../components/charts.jsx';
 import { useApp } from '../App.jsx';
 
-export default function Settlements() {
+export default function Settlements({ q }) {
   const { role, acks, setAcks } = useApp();
   const toast = useToast();
   const m = mvRun(), st = m.settlement, fw = R.mvExample.feederWeekly;
@@ -16,6 +16,7 @@ export default function Settlements() {
     return { k: k + 1, week: w.week, farmers: L.filter(l => !l.override && !l.gap).length, overrides: L.filter(l => l.override).length, gaps: L.filter(l => l.gap).length,
       saved: L.reduce((a, l) => a + (l.override || l.gap ? 0 : l.savedM3), 0), advance: L.reduce((a, l) => a + (l.override || l.gap ? 0 : l.water * 0.8), 0) };
   }), [m]);
+  React.useEffect(() => { const k = q && +q.get('run'); if (k && weeks[k - 1] && !signed[k]) setSign(weeks[k - 1]); }, []);
   const status = w => signed[w.k] ? 'paid' : w.k === 9 ? 'ready' : w.k < 9 ? 'ready' : 'upcoming';
   const doSign = () => { setSigned({ ...signed, [sign.k]: 1 }); if (sign.k === 9) setAcks({ ...acks, wk9: true }); toast(`Week ${sign.k} signed. ${inr(sign.advance)} sent to PFMS for ${sign.farmers} farmers.`); setSign(null); };
   const dl = () => { const csv = MV.dbtCsv(st); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'neer-urja_dbt_settlement_rabi2024-25.csv'; a.click(); toast('DBT file downloaded (PFMS format).'); };

@@ -93,7 +93,7 @@ export default function Today() {
       <DayTrack clock={clock} />
 
       <div className="grid-main">
-        <Card title="Your tasks" sub={`For the ${ROLES[role].label.toLowerCase()}. Each opens the page where it gets done.`} pad={false} className="tasks-card">
+        <Card title="Your tasks" sub={`${ROLES[role].label}. Each task opens the page where it gets done.`} pad={false} className="tasks-card">
           <ul className="tasks" data-tour="tasks">{tasks.map(t => <li key={t.id} className={t.done ? 'done' : ''}>
             <span className="tk-c" aria-hidden="true">{t.done ? <Icon name="check" size={13} /> : null}</span>
             <div><span className="tk-w">{t.when}</span><b>{t.title}</b><p>{t.done ? 'Done.' : t.why}</p></div>

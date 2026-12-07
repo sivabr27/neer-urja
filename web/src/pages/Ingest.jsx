@@ -3,6 +3,7 @@ import { ING, run, num, R, WX, pumpRef, farmers } from '../lib/model.js';
 import sample from '../../../data/sample/pump_logs_sample.csv?raw';
 import { Card, PageHead, Btn, Pill, Icon, DataTable, useToast, useStored, Prov, Dl, Empty } from '../components/ui.jsx';
 import { useApp } from '../App.jsx';
+import { nowH } from '../lib/clock.js';
 
 const BAD = sample.trim() + '\nNU-DUDU-0096,DUDU-11KV-F07,2024-12-09,19.4,40,logger_gsm,ok\nNU-DUDU-0120,DUDU-11KV-F07,2024-13-02,3.1,30,logger_gsm,ok\nNU-DUDU-0144,DUDU-11KV-F07,2024-12-09,2.2,0,pm_kusum_rms,ok\n';
 const CONNECTORS = [
@@ -22,16 +23,16 @@ function LiveStream() {
   const [rows, setRows] = useState([]);
   const [on, setOn] = useState(true);
   const [tot, setTot] = useState({ ok: 1434, bad: 3 });
-  const n = useRef(0);
+  const n = useRef(0), t0 = useRef({ h: nowH(), ms: Date.now() });
   useEffect(() => {
     if (!on) return;
     const add = (ago = 0) => {
-      const k = n.current++, f = fs[(k * 17 + 5) % fs.length], bad = k % 12 === 7;
+      const k = n.current++, f = fs[(k * 17 + 5) % fs.length], bad = k % 12 === 4;
       const mins = 60 + ((k * 37) % 240), kwh = +(f.kw * mins / 60 * (0.78 + ((k * 13) % 20) / 100) * (bad ? 1.9 : 1)).toFixed(1);
       const x = { pump_ref: f.ref, feeder_ref: 'DUDU-11KV-F07', date: '2025-01-21', kwh: String(kwh), run_minutes: String(mins), source: k % 3 ? 'logger_gsm' : 'pm_kusum_rms', data_quality: 'ok' };
       const e = ING.validateReading(x, pumps[f.i] && pumps[f.i].kw);
-      const t = new Date(Date.now() - ago * 1000 + 5.5 * 3600e3);
-      setRows(r => [{ id: k, at: `${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}:${String(t.getUTCSeconds()).padStart(2, '0')}`, name: f.name, village: f.village, ...x, errors: e }, ...r].slice(0, 7));
+      const sec = Math.floor(t0.current.h * 3600 + (Date.now() - t0.current.ms) / 1000 - ago), p2 = v => String(v).padStart(2, '0');
+      setRows(r => [{ id: k, at: `${p2(Math.floor(sec / 3600) % 24)}:${p2(Math.floor(sec / 60) % 60)}:${p2(sec % 60)}`, name: f.name, village: f.village, ...x, errors: e }, ...r].slice(0, 7));
       setTot(t0 => e.length ? { ...t0, bad: t0.bad + 1 } : { ...t0, ok: t0.ok + 1 });
     };
     if (!n.current) for (let j = 6; j >= 0; j--) add(j * 9); else add(); const t = setInterval(() => add(), 2600); return () => clearInterval(t);

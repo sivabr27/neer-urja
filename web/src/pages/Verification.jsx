@@ -4,9 +4,9 @@ import { Card, PageHead, Field, Prov, Pill, Segmented } from '../components/ui.j
 import { useApp } from '../App.jsx';
 import { LineChart, Scatter, Bars, Legend } from '../components/charts.jsx';
 
-export default function Verification() {
+export default function Verification({ q }) {
   const { acks, setAcks } = useApp();
-  const [c, setC] = useState(0.9), [inf, setInf] = useState(0.15), [seed, setSeed] = useState(7), [lm, setLm] = useState('weather');
+  const [c, setC] = useState(0.9), [inf, setInf] = useState(0.15), [seed, setSeed] = useState(7), [lm, setLm] = useState(q && q.get('case') === 'turns' ? 'turns' : 'weather');
   const m = mvRun({ compliance: c, inflators: inf, seed, logModel: lm }), M = R.mv, H = M.hostile;
   const pickLm = v => { setLm(v); if (v === 'turns' && !acks.hostile) setAcks({ ...acks, hostile: true }); };
   const ex = R.mvExample.farm.pump, bl = m.baselines[ex], a = m.accuracy, g = m.gaming, pw = m.weeks.pilot;

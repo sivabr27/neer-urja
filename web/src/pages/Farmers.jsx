@@ -5,11 +5,11 @@ import { LineChart } from '../components/charts.jsx';
 import { HOURS, isPeak, isSolar } from '../components/charts.jsx';
 import { go } from '../App.jsx';
 
-export default function Farmers() {
+export default function Farmers({ q }) {
   const fs = useMemo(() => farmers(), []), vs = villages();
   const m = mvRun();
   const rowsBy = useMemo(() => Object.fromEntries(m.settlement.seasonRows.map(x => [x.pump, x])), [m]);
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useState(q && q.get('f') != null ? +q.get('f') : null);
   const f = sel != null && fs[sel], srow = f && rowsBy[f.i];
   const lines = f ? m.settlement.lines.filter(l => l.pump === f.i) : [];
   const runs = f ? run().seasons.rabi._neer.run[f.i] : null;

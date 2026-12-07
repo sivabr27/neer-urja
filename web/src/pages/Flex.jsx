@@ -36,11 +36,13 @@ const STEP_TXT = {
   settled: 'Delivery verified. It counts toward the DISCOM\'s RERC DF/DSM target and its 30% programme share.',
 };
 
-export default function Flex() {
+export default function Flex({ q }) {
   const { role, acks, setAcks } = useApp();
   const toast = useToast();
   const [list, setList] = useStored('flex', FLEX_SEED);
-  const [sel, setSel] = useState(null);
+  const [sel, setSel] = useState(q && q.get('ev') || null);
+  // ?fr118=<stage> sets the open event's stage, for screenshots of a later moment in the day.
+  React.useEffect(() => { const st = q && q.get('fr118'); if (st && STEP_TXT[st]) setList(l => l.map(x => x.id === 'FR-118' ? { ...x, status: st } : x)); }, []);
   const [draft, setDraft] = useState(null);
   const [tab, setTab] = useState('offer');
   const rows = useMemo(() => list.map(o => ({ ...o, ev: evalReq(o) })), [list]);

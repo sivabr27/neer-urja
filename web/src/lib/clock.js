@@ -23,8 +23,9 @@ export const DAY = [
 const istNow = () => { const d = new Date(Date.now() + 5.5 * 3600e3); return d.getUTCHours() + d.getUTCMinutes() / 60; };
 
 // ?at=16.5 opens the console at 16:30 on the demo day (for demos and screenshots); otherwise the live IST clock.
-const atQ = typeof location !== 'undefined' ? parseFloat(new URLSearchParams(location.search).get('at')) : NaN;
+const atQ = typeof location !== 'undefined' ? parseFloat(new URLSearchParams(location.search).get('at') ?? (location.hash.match(/[?;&]at=([\d.]+)/) || [])[1]) : NaN;
 let override = atQ >= 0 && atQ < 24 ? atQ : null; const subs = new Set();
+export const nowH = () => override != null ? override : istNow();
 export const setDemoTime = h => { override = h; subs.forEach(f => f()); };
 
 export function useClock() {

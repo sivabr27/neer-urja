@@ -23,7 +23,7 @@ export const STEPS = [
   { page: 'settlements', sel: 'payers', title: 'Who pays what',
     body: 'The state pays per verified m³ of water saved. The DISCOM pays per verified kWh moved, with a floor of 30% of its gain. All money here is simulated.' },
   { page: 'today', sel: 'role', title: 'See it as someone else',
-    body: 'Switch to the DISCOM, the state groundwater department or a Jal Sathi. Pages and tasks change to match. Restart this tour any time from the Tour button.' },
+    body: "Switch to the DISCOM, the state groundwater department or a Jal Sathi. Pages and tasks change to match. The Guide button walks you through each person's screens in order, with what to do on each." },
 ];
 
 export default function Tour({ open, onClose, page, go }) {

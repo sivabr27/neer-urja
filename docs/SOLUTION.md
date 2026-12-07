@@ -72,7 +72,7 @@ They differ because daytime power itself adds pumping (section 2.3).
   - accuracy checks against ASHRAE Guideline 14
   - gaming tests, including a hostile test where the baseline breaks
   - settlement and a DBT payment file.
-- An operator console a DISCOM or state programme could run, with a guided tour for first-time users.
+- An operator console a DISCOM or state programme could run. It opens on a Start here screen showing the four people who use it, and a guide walks each person through their screens in order.
 - A reference API that runs locally, and 34 automated tests run on every push.
 
 **What real data changed.**
@@ -265,7 +265,14 @@ The prototype is the system's real "brain". In the field, the simulated farms, m
 
 To this we add the water account.
 
-**Stack.** React + Vite. It is a static build that runs on any web host, and the engine runs in the browser. A **guided tour** walks a first-time user through the operating day in about two minutes, and every page opens with one line on what it is for and where its numbers come from.
+**Stack.** React + Vite. It is a static build that runs on any web host, and the engine runs in the browser. Every page opens with one line on what it is for and where its numbers come from.
+
+**First login: who is signing in?** The console opens on a Start here screen. It explains in one paragraph what the software is for, then shows the four people who use it, the screens each one uses in order, and how the work passes between them in one day. Signing in as a person (no password in the prototype) opens their Today page and a **guide bar** at the bottom of every screen. For each screen the guide says:
+- why the screen exists;
+- what to do there;
+- what happens next, and who receives the output.
+
+The last step of each person's guide is **Hand over to the next person**, which signs in as them. Following the guide end to end walks one full day: operator, then DISCOM, then the village, then the state. A one-minute tour of the screens is also on the Start here screen.
 
 **A working day, not a demo.** The console runs on a clock:
 - meter readings arrive through the day;
@@ -275,13 +282,16 @@ To this we add the water account.
 
 The Today page shows where the day stands and what needs doing next.
 
-**Roles.** A role switch shows:
-- the programme operator;
-- the DISCOM's DF/DSM cell;
-- the state groundwater department;
-- the Jal Sathi.
+**The four people, and what passes between them.**
 
-Each lands on its own work.
+| Person | What comes in | What they do | What goes out, and to whom |
+|---|---|---|---|
+| **Programme operator** (Neer-Urja office at the block) | Pump readings from loggers and PM-KUSUM monitoring; the DISCOM's request | Fixes rejected readings; sends the offer with reasons; publishes tomorrow's plan at 18:30 | Firm offer to the DISCOM; the 19:00 calls to members; weekly payment run |
+| **DISCOM** (DF/DSM cell, JVVNL) | The offer, with a reason for every kW refused | Sends requests by 18:00, in the console or by API; checks delivery on the feeder meter | 30% of its verified gain to the programme |
+| **Village**: Jal Sathi and member farmers | The published plan; the water left this week | The farmer answers one Hindi call (1 accept, 2 cannot; power is never cut). The Jal Sathi runs flow tests and visits anyone who pressed 2 | Answers back to the plan; flow tests and readings to verification |
+| **State groundwater department** | Verified pumping per pump | Sets each village's allowance from recharge; checks where the method breaks; co-signs the weekly run | Payments to farmers by DBT through PFMS |
+
+Each person sees only the pages they use, and Today shows their own tasks.
 
 | Area | Page | What you do there |
 |---|---|---|
